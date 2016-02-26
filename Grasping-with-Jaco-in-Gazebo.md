@@ -43,7 +43,8 @@ The cube should now have ended up on the table:
 ### Test Gazebo object information
 
 Now test if the object information service of Gazebo is working,
-which should have been launched as Gazebo "World plugin".
+which should have been launched as Gazebo "World plugin" (see also
+[this wiki page of gazebo-pkgs repository][gazebo_world_plugins]).
 You may use the same terminal which you just used to spawn the
 object:
 
@@ -230,3 +231,5 @@ Parameters for the fake object recognizer can be set in
 [jaco_on_table_gazebo_controlled.launch]: https://github.com/JenniferBuehler/jaco-arm-pkgs/blob/master/jaco_arm/jaco_on_table/launch/jaco_on_table_gazebo_controlled.launch
 [gazebo-pkgs-object-wiki]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
 [moveit-pkgs-object-wiki]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
+[gazebo_world_plugins]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Gazebo-world-plugins
+
