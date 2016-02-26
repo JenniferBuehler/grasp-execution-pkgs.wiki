@@ -19,13 +19,13 @@ First, start jaco_on_table with joint controls in Gazebo:
 
 ``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch``
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|Gazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
 
 And then, in another terminal, also start MoveIt! and RViz:
 
 ``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|Gazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|JacoInRviz]]
 
 ### Spawn a cube in Gazebo
 
@@ -45,7 +45,7 @@ This test spawner takes as agruments:
 
 The cube should now have ended up on the table:
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCube.png|Gazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCube.png|JacoInGazebo]]
 
 ### "Recognize" the cube
 
@@ -75,6 +75,8 @@ If the cube does *not* pop up in Gazebo, probably the publishers/subscribers
 and servers/clients are not properly connected. Refer to the background section
 below ("object information pipeline") for more details.
 
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeNoCollision.png|CubeInRviz]]
+
 ### Check for cube reachability
 
 Dragging the visual marker in RViz, see if the cube is actually reachable
@@ -84,7 +86,7 @@ probably moved when settling in, and is not exactly at the origin.
 In this example, it is actually hard to reach for the cube with a specific
 grasp pose:
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeFarReach.png|Gazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeFarReach.png|JacoInGazebo]]
 
 If this is the case, try to spawn the cube a bit closer to the arm.
 
