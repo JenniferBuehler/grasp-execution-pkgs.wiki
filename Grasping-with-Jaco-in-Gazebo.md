@@ -5,6 +5,14 @@ the example Jaco hand in Gazebo. The full testing pipeline is described here
 so that it will be possible to identify possible errors in the node connections
 early on and correct them.
 
+### Preparation
+
+It is recommended that you check whether the set-up of the object information
+pipeline is working first. More information about the object information pipeline
+is given in the background section below.
+A tutorial on how to test the pipeline with MoveIt! and the Jaco arm in Gazebo
+is included on [this wiki page of the moveit-pkgs repository][moveit-pkgs-object-wiki].
+
 ### Start up Gazebo, MoveIt! and RVIz
 
 First, start jaco_on_table with joint controls in Gazebo:
@@ -18,7 +26,6 @@ And then, in another terminal, also start MoveIt! and RViz:
 ``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|Gazebo]]
-
 
 ### Spawn a cube in Gazebo
 
@@ -40,46 +47,6 @@ The cube should now have ended up on the table:
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCube.png|Gazebo]]
 
-### Test Gazebo object information
-
-Now test if the object information service of Gazebo is working,
-which should have been launched as Gazebo "World plugin" (see also
-[this wiki page of gazebo-pkgs repository][gazebo_world_plugins]).
-You may use the same terminal which you just used to spawn the
-object:
-
-``rosrun gazebo_state_plugins gazebo_request_object_info cube1``
-
-Details about the cube should be printed.
-If this does not work, please refer to the background section
-below (the "object informatin pipeline") for troubleshooting.
-
-
-### Check if the cube is seen in RViz
-
-This is a "sanity check": 
-Check whether MoveIt! also got the cube as collision object,
-which you should see in the RViz window.
-
-The cube **should not appear** as bright green cube
-where it has been spawned in Gazebo!
-
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|Gazebo]]
-
-If it is visible, make sure the following ROS parameter is set to false:
-
-```yaml
-gazebo_state_plugins/publish_world_objects: false
-```
-
-This ROS parameter is set with the following yaml file, which
-is loaded by [jaco_on_table_gazebo_controlled.launch][jaco_on_table_gazebo_controlled.launch]:
-
-``rosed gazebo_state_plugins GazeboObjectInfo.yaml``
-
-For more information about this subject, please also refer to the
-background section (object information pipeline) below.
-
 ### "Recognize" the cube
 
 Now the robot will have to "recognize" the cube before
@@ -99,43 +66,14 @@ You may use the same terminal you used to spawn the cube:
 For more information about this subject, please also refer to the
 background section ("object information pipeline") below.
 
+### Check for the cube in RViz
 
-### Check for the cube in RViz again
-
-After we have "recognized" the object, the cube should now be seen
+After we have "recognized" the object, the cube should be seen
 in RViz in **bright green** at the exact same pose as it is in Gazebo.
 
 If the cube does *not* pop up in Gazebo, probably the publishers/subscribers
-and servers/clients are not properly connected. The background section below
-includes a description on how the data flow regarding objects and MoveIt! works.
-This should help you find the problem.
-
-The table should **not appear in red!**. This means that MoveIt detects a collision
-with the table (which is actually part of the robot in the URDF of the jaco_on_table example).
-While this may seem reasonable, it will actually detect the robot as in state "collision" and
-therefore prohibit motion planning. So we have to disable MoveIt! collisions with the table.
-
-The image below shows table in collision on the left (this is how it *should not* look like),
-and without collision on the right.
-
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeBothScenarios.png|Gazebo]]
-
-If the table appears red, check the YAML parameter *allowed_collision_links* which should
-contain the link name of the robot which is allowed to collide (in the case of jaco_on_table, it
-is *"table_top"*).
-
-``rosed object_moveit CollisionObjectsGenerator.yaml`` 
-
-Unfortunately, allowing collisions between all MoveIt! collision objects and the table top,
-means that now when the robot picks up the object and moves it around,
-it will also be allowed to collide with the table. A way to fix this would be to spawn
-a MoveIt! collision object *instead* of the table top, with exactly the same shape and position
-as the table top. This would make the table a "separate" collision entity of the robot.     
-Because this is only a test scenario, this is not implemented at this stage. The small risk
-for collisions of the object and the table are acceptable in this testbed.
-The arm itself will still not be allowed to collide with the table (i.e. with the robot itself).
-The rule will only apply to the MoveIt *collision objects* (bright green in RViz).
-
+and servers/clients are not properly connected. Refer to the background section
+below ("object information pipeline") for more details.
 
 ### Check for cube reachability
 
@@ -145,7 +83,6 @@ probably moved when settling in, and is not exactly at the origin.
 
 In this example, it is actually hard to reach for the cube with a specific
 grasp pose:
-
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeFarReach.png|Gazebo]]
 
@@ -163,12 +100,10 @@ also refer to the following wiki pages of [gazebo-pkgs][gazebo-pkgs-object-wiki]
 [moveit-pkgs][moveit-pkgs-object-wiki].
 In the following, particular notion is only given to ROS parameters required to connect the data flow.
 
-The implementation used
-by the launch files in this tutorial connects the nodes provided by [gazebo-pkgs][gazebo-pkgs-object-wiki]
-and [moveit-pkgs][moveit-pkgs-object-wiki]:
-
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/ObjectPipeline.png|ObjectPipeline]]
 
+A tutorial on how to test the pipeline with MoveIt! and the Jaco arm in Gazebo
+is included on [this wiki page of the moveit-pkgs repository][moveit-pkgs-object-wiki].
 
 **Node 1. Gazebo object information service**
 
