@@ -13,6 +13,14 @@ is given in the background section below.
 A tutorial on how to test the pipeline with MoveIt! and the Jaco arm in Gazebo
 is included on [this wiki page of the moveit-pkgs repository][moveit-pkgs-object-wiki].
 
+### Load required ROS parameters
+
+First, you need to set the required ROS parameters for loading the Gazebo object
+information service and fake object recognition. This will be needed as soon as Gazebo is launched.
+At the same time, this launch file loads up the MoveIt! collision object generator:
+
+``roslaunch object_moveit gazebo_object_recognition.launch``
+
 ### Start up Gazebo, MoveIt! and RVIz
 
 First, start jaco_on_table with joint controls in Gazebo:
