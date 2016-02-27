@@ -1,5 +1,3 @@
-# Simple example to grasp a cube
-
 This is a simple example to grasp a cube at a predefined position, using the Jaco arm on
 the table which you can find in package [jaco_on_table][jaco_on_table] (part of repository [jaco-arm-pkgs][jaco-arm-pkgs]).
 
