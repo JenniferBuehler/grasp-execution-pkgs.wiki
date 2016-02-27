@@ -3,9 +3,12 @@
 This is a simple example to grasp a cube at a predefined position, using the Jaco arm on
 the table which you can find in package [jaco_on_table][jaco_on_table] (part of repository [jaco-arm-pkgs][jaco-arm-pkgs]).
 
-* The cube is spawned at a fixed predefined position
-* The arm moves to a pre-defined state to grasp the cube (no motion planning) in the first tutorial, or
-* Motion planning can be enabled by adding MoveIt!. This is described in the second tutorial.
+The cube is spawned at a fixed predefined position. Then,
+
+* In Tutorial 1, the arm moves to a pre-defined state to grasp the cube.
+* In Tutorial 2, you can use MoveIt! with RViz to move the arm to the grasp state.
+
+This is meant to be an introductory tutorial. More details are provided in the [detailed grasping with moveit tutorial][detailed-grasp-moveit-tutorial].
 
 It is recommended to use the gazebo "grasp fix" plugin the first time you run this
 tutorial (the plugin is in package [gazebo_grasp_plugin][gazebo_grasp_plugin], which is part of repository [gazebo-pkgs][gazebo-pkgs]). 
@@ -31,6 +34,8 @@ Or, if you would like to load the arm **using the gazebo grasp plugin**, use the
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_controlled.launch load_grasp_fix:=true``
 
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
+
 
 **Step 2. Spawn the cube and move the arm**
 
@@ -53,7 +58,6 @@ Now, you can grasp the cube. If you are using the gazebo grasp plugin, a notice 
 cube has been attached should be printed in the terminal where you launched Gazebo.
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
-
 
 **Step 4. "Home" the arm**
 
@@ -82,14 +86,19 @@ If you are using the Gazebo grasp plugin, a notice should be printed that the ob
 ### Tutorial 2: Additional use of MoveIt!
 
 You may also try to use MoveIt! to move the arm into the grasp pose.
-Also refer to [this wiki page][moveit-pkgs-object-info] in the repository [moveit-pkgs][moveit-pkgs] for
-a tutorial about using the Jaco with MoveIt! and RViz, including object recognition.
+This is meant to be a quick introductory tutorial.
+More details will be provided in the [detailed grasping with MoveIt! tutorial][detailed-grasp-moveit-tutorial].
+Other resources are 
+* [object information pipeline in MoveIt!][moveit-pkgs-object-info] in the repository [moveit-pkgs][moveit-pkgs]
+* [object information service in Gazebo][gazebo-pkgs-object-info] in the repository [gazebo-pkgs][gazebo-pkgs]
 
 **Step 1. Launch Jaco arm in Gazebo**
 
 As opposed to Tutorial 1, we will also need to load the Gazebo object information service
 and fake object recognition (see also [this wiki page][gazebo-pkgs-object-info] in the repository
-[gazebo-pkgs][gazebo-pkgs]). Use this launch file to load up these services additionally to the Jaco arm:
+[gazebo-pkgs][gazebo-pkgs]). This is needed so MoveIt! gets information about the object, and we can see
+it in RViz as well.     
+Use this launch file to load up these services additionally to the Jaco arm:
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch``
 
@@ -113,6 +122,8 @@ rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
 rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
 ```
 
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeNoCollision.png|CubeInRviz]]
+
 4. Position the arm
 
 You can now either (a) use the MoveIt! RViz plugin to position the arm to grasp the
@@ -135,3 +146,4 @@ The rest of this tutorial is identical to Tutorial 1, starting from Step 3.
 [gazebo-pkgs-object-info]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
 [moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
 [moveit-pkgs-object-info]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
+[detailed-grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt.md
