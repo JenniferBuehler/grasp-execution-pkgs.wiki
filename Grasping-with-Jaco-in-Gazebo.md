@@ -116,6 +116,8 @@ In a new terminal, load up MoveIt! and RViz:
 
 ``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
 
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|JacoInRviz]]
+
 **Step 3. Spawn & recognize cube**
 
 Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
