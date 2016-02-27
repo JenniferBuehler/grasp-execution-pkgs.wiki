@@ -1,180 +1,137 @@
-**Under construction:** Only the first part of this tutorial is completed.
+# Simple example to grasp a cube
 
-This tutorial guides you through the process of executing a simple grasp with
-the example Jaco hand in Gazebo. The full testing pipeline is described here
-so that it will be possible to identify possible errors in the node connections
-early on and correct them.
+This is a simple example to grasp a cube at a predefined position, using the Jaco arm on
+the table which you can find in package [jaco_on_table][jaco_on_table] (part of repository [jaco-arm-pkgs][jaco-arm-pkgs]).
 
-### Preparation
+* The cube is spawned at a fixed predefined position
+* The arm moves to a pre-defined state to grasp the cube (no motion planning) in the first tutorial, or
+* Motion planning can be enabled by adding MoveIt!. This is described in the second tutorial.
 
-It is recommended that you check whether the set-up of the object information
-pipeline is working first. More information about the object information pipeline
-is given in the background section below.
-A tutorial on how to test the pipeline with MoveIt! and the Jaco arm in Gazebo
-is included on [this wiki page of the moveit-pkgs repository][moveit-pkgs-object-wiki].
+It is recommended to use the gazebo "grasp fix" plugin the first time you run this
+tutorial (the plugin is in package [gazebo_grasp_plugin][gazebo_grasp_plugin], which is part of repository [gazebo-pkgs][gazebo-pkgs]). 
+You will have to use a command line argument in the instruction below to enable it.
+Then, you may try the tutorial again without the grasp fix, and see whether the cube slips off the robot hand,
+or the robot displays strange behaviour when grasping.
 
-### Load required ROS parameters
+*Note about the grasp fix:* It may be possible to get the Jaco to grasp the cube
+without it slipping out of the hand, by further adjusting the material properties of cube and fingers,
+and maybe increasing the force applied by the robot. This however is not part of this tutorial.
 
-First, you need to set the required ROS parameters for loading the Gazebo object
-information service and fake object recognition. This will be needed as soon as Gazebo is launched.
-At the same time, this launch file loads up the MoveIt! collision object generator:
+### Tutorial 1
 
-``roslaunch object_moveit gazebo_object_recognition.launch``
+In this tutorial the arm is going to move to a pre-defined state to grasp. There is no motion planner,
+so there will be no smooth trajectory execution, and it will only work for the exact cube pose used
+in this tutorial.
 
-### Start up Gazebo, MoveIt! and RVIz
+**Step 1. Start up Jaco arm**
 
-First, start jaco_on_table with joint controls in Gazebo:
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_controlled.launch``
 
-``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch``
+Or, if you would like to load the arm **using the gazebo grasp plugin**, use the additional argument:
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_controlled.launch load_grasp_fix:=true``
 
-And then, in another terminal, also start MoveIt! and RViz:
+
+**Step 2. Spawn the cube and move the arm**
+
+The arm will move to the pre-defined state in two steps: First, it will move in pre-grasp state,
+then it will move to to the grasp state, but without doing the grasp yet. The two steps are
+required because there is no real motion planning, and not using the pre-grasp state will make it
+sweep the cube off the table.
+
+``roslaunch grasp_execution_jaco_tutorial spawn_and_reach_test_cube.launch``
+
+*Or do both steps separately:*
+```
+rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
+rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test
+```
+
+**Step 3. Grasp the cube**
+
+Now, you can grasp the cube. If you are using the gazebo grasp plugin, a notice that the
+cube has been attached should be printed in the terminal where you launched Gazebo.
+
+``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
+
+
+**Step 4. "Home" the arm**
+
+Move the arm to the default pose (or it could be any other pose) so that it lifts the cube:
+
+``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
+
+**Step 5. [optional] Move the arm again**
+
+You can optionally re-place the object where the arm originally picked it up from.
+So the arm will need to move back into the grasp pose, except this time with the fingers still
+closed, as the object is only released/ungrasped in the next step.
+
+If you are doing this the first time, it is recommended to skip this step to
+see how the cube is being dropped in the next step.
+
+``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
+
+**Step 6. Ungrasp the cube**
+
+``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
+
+If you are using the Gazebo grasp plugin, a notice should be printed that the object was detached.
+
+
+### Tutorial 2: Additional use of MoveIt!
+
+You may also try to use MoveIt! to move the arm into the grasp pose.
+Also refer to [this wiki page][moveit-pkgs-object-info] in the repository [moveit-pkgs][moveit-pkgs] for
+a tutorial about using the Jaco with MoveIt! and RViz, including object recognition.
+
+**Step 1. Launch Jaco arm in Gazebo**
+
+As opposed to Tutorial 1, we will also need to load the Gazebo object information service
+and fake object recognition (see also [this wiki page][gazebo-pkgs-object-info] in the repository
+[gazebo-pkgs][gazebo-pkgs]). Use this launch file to load up these services additionally to the Jaco arm:
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch``
+
+Or, if you would like to load the arm **using the gazebo grasp plugin**, use the additional argument:
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
+
+2. Start up MoveIt and RVIZ
+
+In a new terminal, load up MoveIt! and RViz:
 
 ``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|JacoInRviz]]
+3. Spawn & recognize cube
 
-### Spawn a cube in Gazebo
+Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
+It should also appear in RViz as bright green after you execute the second command.
 
-Spawn a cube named "cube1" into the gazebo world, and 
-drop it at height *z=1* so that it falls on the table.
-If the robot moved away from the origin, change the x
-and y coordinates slightly.
+```
+rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
+rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
+```
 
-In a new terminal:
+4. Position the arm
 
-``rosrun gazebo_test_tools cube_spawner cube1 0 0 1``
+You can now either (a) use the MoveIt! RViz plugin to position the arm to grasp the
+cube, or (b) you
+can move the arm to the fixed position (like in Tutorial 1) and then do fine adjustments
+to the position with MoveIt!. 
+To do (a), use the interactive marker and then go on "Plan & Execute".  
+To do (b):
 
-This test spawner takes as agruments:
+``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
 
-* the name of the cube which you must use later to refer to it
-* The x,y,z coordinates where to spawn the cube
+5. Continue as in Tutorial 1
 
-The cube should now have ended up on the table:
+The rest of this tutorial is identical to Tutorial 1, starting from Step 3.
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCube.png|JacoInGazebo]]
-
-### "Recognize" the cube
-
-Now the robot will have to "recognize" the cube before
-the robot can grasp it. Because our example set-up does not have sensors
-and real object recognition running, we are going to do this manually, using
-a "fake" object recognition.
-
-The "fake object recognisier" (see also background section below,
-subject "object information pipeline") is a node which continuously recognises the 
-specified objects in the scene. It then publishes its current details to Moveit!.
-
-You can start the fake object recognition for "cube1" with the following command.
-You may use the same terminal you used to spawn the cube:
-
-``rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1``
-
-For more information about this subject, please also refer to the
-background section ("object information pipeline") below.
-
-### Check for the cube in RViz
-
-After we have "recognized" the object, the cube should be seen
-in RViz in **bright green** at the exact same pose as it is in Gazebo.
-
-If the cube does *not* pop up in Gazebo, probably the publishers/subscribers
-and servers/clients are not properly connected. Refer to the background section
-below ("object information pipeline") for more details.
-
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeNoCollision.png|CubeInRviz]]
-
-### Check for cube reachability
-
-Dragging the visual marker in RViz, see if the cube is actually reachable
-for the arm. Because the robot has been spawned into the world, it has
-probably moved when settling in, and is not exactly at the origin.
-
-In this example, it is actually hard to reach for the cube with a specific
-grasp pose:
-
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeFarReach.png|JacoInGazebo]]
-
-If this is the case, try to spawn the cube a bit closer to the arm.
-
-
-# Background
-
-## Background: The object information pipeline
-
-The recognition of objects when working with Gazebo is handled by several nodes.
-There is a dataflow of object information between those nodes, which is briefly explained
-in the following. For more detailed information about the nodes involved, please
-also refer to the following wiki pages of [gazebo-pkgs][gazebo-pkgs-object-wiki] and
-[moveit-pkgs][moveit-pkgs-object-wiki].
-In the following, particular notion is only given to ROS parameters required to connect the data flow.
-
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/ObjectPipeline.png|ObjectPipeline]]
-
-A tutorial on how to test the pipeline with MoveIt! and the Jaco arm in Gazebo
-is included on [this wiki page of the moveit-pkgs repository][moveit-pkgs-object-wiki].
-
-**Node 1. Gazebo object information service**
-
-The "Gazebo object information service" provides a service which can be used to request object
-information out of Gazebo.
-
-Check the following ROS parameters:
-
-``rosed gazebo_state_plugins GazeboObjectInfo.yaml``
-
-Pay attention to the topic set in the parameter *request_object_service*, as you will
-need to use the same in Nodes 2) and 3). 
-
-**Node 2. MoveIt! collision object generator**
-
-The "MoveIt! collision object generator" in package [object_moveit][object_moveit]
-subscribes to messages of type [object_msgs/Object][Object.msg], 
-converts them to the right message type accepted by MoveIt!, and then forwards
-that information to MoveIt! every time such a [object_msgs/Object][Object.msg] message arrives.
-
-The parameters of this ROS node can be set in:
-
-``rosed object_moveit CollisionObjectsGenerator.yaml``
-
-* Make sure that *moveit_get_planning_scene_topic* and *collision_object_topic* are
-    set to the right topic names of MoveIt!, but the defaults should normally work.
-* Important is the parameter *request_object_service* which has to be the same as
-    in the Gazebo object info service (see Node 1. above).
-* Also pay attention to the *world_objects_topic* which will need to be the same
-    for the fake object detection (see Node 3. below).
-
-
-**Node 3. Fake object recognition**
-
-The "fake object recognition" can be used to simulate
-recognition of some objects in the scene.
-For each object recognized, it will send out an [object_msgs/Object][Object.msg]
-message which can be received by the MoveIt! collision object
-generator (Node 2 above).
-
-Parameters for the fake object recognizer can be set in
-
-``rosed gazebo_test_tools FakeObjectRecognizer.yaml``
-
-* *objects_topic* should be the same as for the MoveIt! collision object
-    generator (Node 2. above), where the ROS parameter is named *world_objects_topic*.
-* *request_object_service* has to be the same as
-    in the Gazebo object info service (see Node 1. above).
-
-
-[gazebo_state_plugins]: https://github.com/JenniferBuehler/gazebo-pkgs/tree/master/gazebo_state_plugins 
-[object_moveit]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/object_moveit
-[Object.msg]: https://github.com/JenniferBuehler/general-message-pkgs/blob/master/object_msgs/msg/Object.msg
-[ObjectInfo.srv]: https://github.com/JenniferBuehler/general-message-pkgs/blob/master/object_msgs/srv/ObjectInvo.srv
-[RecognizedObject.msg]: http://docs.ros.org/jade/api/object_recognition_msgs/html/msg/RecognizedObject.html
-[object_recognition_msgs]: http://wiki.ros.org/object_recognition_msgs
-[CollisionObject.msg]: http://docs.ros.org/jade/api/moveit_msgs/html/msg/CollisionObject.html
-[object_msgs]: https://github.com/JenniferBuehler/general-message-pkgs/tree/master/object_msgs
-[gazebo_ros]: http://wiki.ros.org/gazebo_ros
-[jaco_on_table_gazebo_controlled.launch]: https://github.com/JenniferBuehler/jaco-arm-pkgs/blob/master/jaco_arm/jaco_on_table/launch/jaco_on_table_gazebo_controlled.launch
-[gazebo-pkgs-object-wiki]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
-[moveit-pkgs-object-wiki]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
-[gazebo_world_plugins]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Gazebo-world-plugins
-
+[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
+[jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs
+[gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
+[gazebo_grasp_plugin]: https://github.com/JenniferBuehler/gazebo-pkgs/tree/master/gazebo_grasp_plugin
+[gazebo-pkgs-object-info]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
+[moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
+[moveit-pkgs-object-info]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
