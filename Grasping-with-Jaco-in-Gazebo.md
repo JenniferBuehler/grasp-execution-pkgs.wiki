@@ -50,6 +50,8 @@ rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
 rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test
 ```
 
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubePreGrasp.png|CubeInRviz]]
+
 **Step 3. Grasp the cube**
 
 Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a notice that the
@@ -62,6 +64,8 @@ cube has been attached should be printed in the terminal where you launched Gaze
 Move the arm to the default pose (or it could be any other pose) so that it lifts the cube:
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHoldingCubeHome.png|CubeInRviz]]
 
 **Step 5. [optional] Move the arm again**
 
@@ -120,7 +124,7 @@ rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
 rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
 ```
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeNoCollision.png|CubeInRviz]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeClose.png|CubeInRviz]]
 
 **Step 4. Position the arm**
 
@@ -133,9 +137,20 @@ To do (b):
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
 
+In this case, you may have to reset the MoveIt! RViz plugin to display the "current state" as goal
+state, so the yellow display of the arm adjusts to the current arm position, which we have just changed
+outside MoveIt!.
+Here is how it looks like if you have to change the goal state settings:
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubePreGraspFalseGoalState.png|CubeInRviz]]
+
+
+
 **5. Continue as in Tutorial 1**
 
 The rest of this tutorial is identical to Tutorial 1, starting from Step 3.
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeHome.png|CubeInRviz]]
 
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs
