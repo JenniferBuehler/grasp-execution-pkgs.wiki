@@ -6,9 +6,9 @@ The cube is spawned at a fixed predefined position. Then,
 * In Tutorial 1, the arm moves to a pre-defined state to grasp the cube.
 * In Tutorial 2, you can use MoveIt! with RViz to move the arm to the grasp state.
 
-This is meant to be an introductory tutorial. More details are provided in the [detailed grasping with moveit tutorial][detailed-grasp-moveit-tutorial].
+This is meant to be an introductory tutorial. More details are provided in the [detailed grasping with MoveIt! tutorial][detailed-grasp-moveit-tutorial].
 
-It is recommended to use the gazebo "grasp fix" plugin the first time you run this
+It is recommended to use the Gazebo "grasp fix" plugin the first time you run this
 tutorial (the plugin is in package [gazebo_grasp_plugin][gazebo_grasp_plugin], which is part of repository [gazebo-pkgs][gazebo-pkgs]). 
 You will have to use a command line argument in the instruction below to enable it.
 Then, you may try the tutorial again without the grasp fix, and see whether the cube slips off the robot hand,
@@ -28,7 +28,7 @@ in this tutorial.
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_controlled.launch``
 
-Or, if you would like to load the arm **using the gazebo grasp plugin**, use the additional argument:
+Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the additional argument:
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_controlled.launch load_grasp_fix:=true``
 
@@ -52,7 +52,7 @@ rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test
 
 **Step 3. Grasp the cube**
 
-Now, you can grasp the cube. If you are using the gazebo grasp plugin, a notice that the
+Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a notice that the
 cube has been attached should be printed in the terminal where you launched Gazebo.
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
@@ -100,7 +100,7 @@ Use this launch file to load up these services additionally to the Jaco arm:
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch``
 
-Or, if you would like to load the arm **using the gazebo grasp plugin**, use the additional argument:
+Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the additional argument:
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
 
@@ -144,4 +144,4 @@ The rest of this tutorial is identical to Tutorial 1, starting from Step 3.
 [gazebo-pkgs-object-info]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
 [moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
 [moveit-pkgs-object-info]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
-[detailed-grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt.md
+[detailed-grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt
