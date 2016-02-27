@@ -104,13 +104,13 @@ Or, if you would like to load the arm **using the gazebo grasp plugin**, use the
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
 
-2. Start up MoveIt and RVIZ
+**Step 2. Start up MoveIt and RVIZ**
 
 In a new terminal, load up MoveIt! and RViz:
 
 ``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
 
-3. Spawn & recognize cube
+**Step 3. Spawn & recognize cube**
 
 Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
 It should also appear in RViz as bright green after you execute the second command.
@@ -122,7 +122,7 @@ rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeNoCollision.png|CubeInRviz]]
 
-4. Position the arm
+**Step 4. Position the arm**
 
 You can now either (a) use the MoveIt! RViz plugin to position the arm to grasp the
 cube, or (b) you
@@ -133,7 +133,7 @@ To do (b):
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
 
-5. Continue as in Tutorial 1
+**5. Continue as in Tutorial 1**
 
 The rest of this tutorial is identical to Tutorial 1, starting from Step 3.
 
