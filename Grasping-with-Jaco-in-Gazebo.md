@@ -84,6 +84,8 @@ see how the cube is being dropped in the next step.
 
 If you are using the Gazebo grasp plugin, a notice should be printed that the object was detached.
 
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInRviz]]
+
 
 ### Tutorial 2: Additional use of MoveIt!
 
