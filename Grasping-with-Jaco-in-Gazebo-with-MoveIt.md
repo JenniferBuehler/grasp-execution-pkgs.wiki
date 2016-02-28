@@ -68,7 +68,7 @@ to the position with MoveIt!.
 To do (a), use the interactive marker to position the arm and then go on "Plan & Execute".  
 To do (b):
 
-``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
+``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test``
 
 In this case, you may have to reset the MoveIt! RViz plugin to display the "current state" as goal
 state, so the yellow model of the arm (representing the goal state) adjusts to the current arm position, which we have just changed
@@ -85,26 +85,45 @@ cube has been attached should be printed in the terminal where you launched Gaze
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
 
 
+###Step 6 [optional]. "Home" the arm
 
-###Step 6. Move the arm again
-
-Move the arm to the default "home" pose (or it could be any other pose) so that it lifts the cube:
+Move the arm to the default "home" pose (or it could be any other pose) so that it lifts the cube. It could
+be any pose, but lets do the "home" pose first, and then use MoveIt! in the second step:
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
+
+You will notice that the cube in RViz "lags behind" in displaying its current state. This is because 
+settings in the fake object recognizer only publish an update at a rate which is low by default.
+
+**XXX TODO provide yaml file**
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHoldingCubeHome.png|CubeInRviz]]
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeHome.png|CubeInRviz]]
 
-You can try to use the MoveIt! RViz plugin instead to move the arm.
+
+###Step 7. Move the arm with MoveIt!
+
+You now can try to use the MoveIt! RViz plugin to move the arm. Drag the interactive marker in RViz to any
+random pose (after having set the goal state to ``<current>`` as described in Step 4), and
+then click "Plan & Execute". 
+
 You may notice that the motion planner will find the arm to be "in collision" with the object. Some versions
-of MoveIt! may not produce a motion plan because of this, and print errors. To fix this, we will need to attach the
-cube to the robot in MoveIt!. This is a separate subject:
+of MoveIt! may not produce a motion plan because of this, and print errors. Other versions may produce the motion
+plan, but while the MoveIt! controller is executing the trajectory, the collision will be a problem and lead to
+the trajectory execution being aborted. To fix this, we will need to attach the
+cube to the robot in MoveIt!, which we will do in the next step.
 
-**TODO** This is work in progress, link to other tutorial will be provided here.
+*Note:* If you want to keep using the "Plan & Execute" feature *before* doing the next step, you will need
+to ungrasp the object first (see last step in this tutorial). Then, you can move the arm again after clicking
+on "Plan" only, in order to re-activate the execution, which now still thinks the arm is in an invalid state.
+
+###Step 8. Attach the cube to robot in MoveIt!
+
+**TODO** This is work in progress
 
 
-###Step 7. Ungrasp the cube
+###Step 9. Ungrasp the cube
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
 
@@ -112,9 +131,6 @@ If you are using the Gazebo grasp plugin, a notice should be printed that the ob
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInGazebo]]
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeUngrasped.png|CubeInRviz]]
-
-
-
 
 
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
