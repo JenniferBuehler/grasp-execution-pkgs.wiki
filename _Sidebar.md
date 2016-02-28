@@ -3,7 +3,7 @@
 * [Installation][Installation]
 * Tutorials with Jaco:
     * [Simple grasping tutorial][simple-grasp-tutorial]
-    * [Tutorial with MoveIt!][moveit-grasp-tutorial]
+    * [Grasping with MoveIt!][moveit-grasp-tutorial]
 * Documentation
     * [Object information pipeline][object_info_wiki]
 

@@ -54,20 +54,27 @@ Move the arm to the default pose (or it could be any other pose) so that it lift
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
 
+The last argument is required so the arm moves into the "Home" position but leaves the finger
+joints as they are now.
+
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHoldingCubeHome.png|CubeInRviz]]
 
 ###Step 5. [optional] Move the arm again
 
 You can optionally re-place the object where the arm originally picked it up from.
-So the arm will need to move back into the grasp pose, except this time with the fingers still
+So the arm will need to move back into the initial grasp pose, except this time with the fingers still
 closed, as the object is only released/ungrasped in the next step.
 
 If you are doing this the first time, it is recommended to skip this step to
 see how the cube is being dropped in the next step.
 
+To move the arm back to the initial grasp pose:
+
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
 
 ###Step 6. Ungrasp the cube
+
+Now, you may ungrasp the cube again and observe how it falls down.
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
 
@@ -75,6 +82,11 @@ If you are using the Gazebo grasp plugin, a notice should be printed that the ob
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInRviz]]
 
+
+###Step 7 [optional]. Try it with MoveIt
+
+You may now do the [grasp tutorial with MoveIt!][moveit-grasp-tutorial] which essentially does the same,
+but using MoveIt! in order to include motion planning.
 
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs

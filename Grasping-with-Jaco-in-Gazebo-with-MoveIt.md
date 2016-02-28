@@ -2,18 +2,16 @@ This is an example to grasp a cube spawned at a predefined position, using the J
 the table which you can find in package [jaco_on_table][jaco_on_table] (part of repository [jaco-arm-pkgs][jaco-arm-pkgs]).
 
 In this tutorial, the cube is spawned at a fixed predefined position. This allows the use of some 
-helper services. However you may also spawn the cube at a random position instead. [This moveit-msgs tutorial][moveit-pkgs-object-tutorial]
-describes how to spawn the cube at a random position instead.
+helper services. However you may also spawn the cube at a random position instead.
 
 ###Preparation
 
 Familiarize yourself with the object information pipeline described on [this wiki page][object_info_wiki].
-
 Other resources which may be helpful to understand the pipeline are 
 * [object information pipeline in MoveIt!][moveit-pkgs-object-info] in the repository [moveit-pkgs][moveit-pkgs]
 * [object information service in Gazebo][gazebo-pkgs-object-info] in the repository [gazebo-pkgs][gazebo-pkgs]
 
-[This moveit-msgs tutorial][moveit-pkgs-object-tutorial] can help you to make sure the object information
+[This moveit-pkgs tutorial][moveit-pkgs-object-tutorial] can help you to make sure the object information
 pipeline is working correctly.
 
 Moveover, it is recommended to first do the [simple grasping tutorial][simple-grasp-tutorial] to familiarize yourself with
@@ -54,6 +52,10 @@ rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
 ```
 
 You may also spawn the cube at another position in the first command, as noted earlier.
+The *cube_spawner* tool takes as agruments:
+* The name of the cube which you must use later to refer to it
+* The x,y,z coordinates where to spawn the cube
+* The Gazebo link name (not necessarily equal to the */tf* link name!) relative to which the pose is given.
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeClose.png|CubeInRviz]]
 
@@ -69,7 +71,7 @@ To do (b):
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
 
 In this case, you may have to reset the MoveIt! RViz plugin to display the "current state" as goal
-state, so the yellow display of the arm adjusts to the current arm position, which we have just changed
+state, so the yellow model of the arm (representing the goal state) adjusts to the current arm position, which we have just changed
 outside MoveIt!.
 Here is how it looks like if you have to change the goal state settings:
 
@@ -99,7 +101,8 @@ cube to the robot in MoveIt!.
 
 If you are using the Gazebo grasp plugin, a notice should be printed that the object was detached.
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInRviz]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInGazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeUngrasped.png|CubeInRviz]]
 
 
 
