@@ -94,8 +94,8 @@ be any pose, but lets do the "home" pose first, and then use MoveIt! in the seco
 
 You will notice that the cube in RViz "lags behind" in displaying its current state. This is because 
 settings in the fake object recognizer only publish an update at a rate which is low by default.
-
-**XXX TODO provide yaml file**
+If you want to adjust the publishing rate, you may do it in this config file:   
+``rosed gazebo_test_tools FakeObjectRecognizer.yaml``
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHoldingCubeHome.png|CubeInRviz]]
 
