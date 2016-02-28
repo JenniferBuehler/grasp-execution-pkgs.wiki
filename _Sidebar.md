@@ -13,5 +13,5 @@
 [gazebo-pkgs-object-info]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
 [moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
 [moveit-pkgs-object-info]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
-[detailed-grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt.md
+[detailed-grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt
 [grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
