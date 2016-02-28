@@ -15,6 +15,24 @@ Please refer to the linked wiki pages to install all dependencies.
 ###Step 2. Install this repository
 
 
+Add the git repository to your catkin workspace:
+
+```
+cd <your-catkin-ws>/src
+git clone https://github.com/JenniferBuehler/grasp-execution-pkgs.git
+```
+
+*Hint*: Alternatively to cloning the repository directly into the catkin source folder, you
+may also clone the repository elsewhere and then create a softlink to the main folders
+in your catkin source directory:    
+``ln -s <path to grasp-execution-pkgs>`` 
+ 
+To compile, you can now use catkin_make as usual:
+
+```
+cd ..
+catkin_make
+```
 
 
 [moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs

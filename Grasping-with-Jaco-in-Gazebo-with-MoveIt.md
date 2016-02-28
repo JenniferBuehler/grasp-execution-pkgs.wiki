@@ -72,15 +72,23 @@ To do (b):
 
 In this case, you may have to reset the MoveIt! RViz plugin to display the "current state" as goal
 state, so the yellow model of the arm (representing the goal state) adjusts to the current arm position, which we have just changed
-outside MoveIt!.
+outside MoveIt!. Go on ``Planning -> Query -> Select Goal State -> <current>`` and click "Update".
 Here is how it looks like if you have to change the goal state settings:
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubePreGraspFalseGoalState.png|CubeInRviz]]
 
+###Step 5. Grasp the cube
 
-###Step 5. "Home" the arm
+Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a notice that the
+cube has been attached should be printed in the terminal where you launched Gazebo.
 
-Move the arm to the default pose (or it could be any other pose) so that it lifts the cube:
+``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
+
+
+
+###Step 6. Move the arm again
+
+Move the arm to the default "home" pose (or it could be any other pose) so that it lifts the cube:
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
 
@@ -88,14 +96,15 @@ Move the arm to the default pose (or it could be any other pose) so that it lift
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeHome.png|CubeInRviz]]
 
-You can try to use the MoveIt! RViz plugin instead to move the arm, but you will notice that the motion planner
-will not work because the arm is found "in collision" with the object. To fix this, we will need to attach the
-cube to the robot in MoveIt!.
+You can try to use the MoveIt! RViz plugin instead to move the arm.
+You may notice that the motion planner will find the arm to be "in collision" with the object. Some versions
+of MoveIt! may not produce a motion plan because of this, and print errors. To fix this, we will need to attach the
+cube to the robot in MoveIt!. This is a separate subject:
 
 **TODO** This is work in progress, link to other tutorial will be provided here.
 
 
-###Step 6. Ungrasp the cube
+###Step 7. Ungrasp the cube
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
 
