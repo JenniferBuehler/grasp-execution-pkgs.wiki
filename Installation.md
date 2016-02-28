@@ -1,1 +1,26 @@
-#UNDER CONSTRUCTION
+###Step 1. Install dependencies
+
+For the grasping tutorials you will need packages in the following
+repositories, including their respective dependencies:
+
+* [jaco-arm-pkgs][jaco-arm-pkgs-install]
+* [gazebo-pkgs][gazebo-pkgs-install]
+
+and for the tutorials involving MoveIt!, additionally:
+
+* [moveit-pkgs][moveit-pkgs-install]
+
+Please refer to the linked wiki pages to install all dependencies.
+
+###Step 2. Install this repository
+
+
+
+
+[moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
+[gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
+[jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs
+
+[moveit-pkgs-install]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Installation
+[gazebo-pkgs-install]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Installation
+[jaco-arm-pkgs-install]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Installation

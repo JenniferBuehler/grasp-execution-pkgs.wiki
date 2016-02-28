@@ -12,9 +12,6 @@ You will have to use a command line argument in the instruction below to enable 
 Then, you may try the tutorial again without the grasp fix, and see whether the cube slips off the robot hand,
 or the robot displays strange behaviour when grasping.
 
-###Preparation
-
-Familiarize yourself with the object information pipeline, described on [this wiki page][object_info_wiki].
 
 ###Step 1. Start up Jaco arm
 
