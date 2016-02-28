@@ -1,0 +1,118 @@
+This is an example to grasp a cube spawned at a predefined position, using the Jaco arm on
+the table which you can find in package [jaco_on_table][jaco_on_table] (part of repository [jaco-arm-pkgs][jaco-arm-pkgs]).
+
+In this tutorial, the cube is spawned at a fixed predefined position. This allows the use of some 
+helper services. However you may also spawn the cube at a random position instead. [This moveit-msgs tutorial][moveit-pkgs-object-tutorial]
+describes how to spawn the cube at a random position instead.
+
+###Preparation
+
+Familiarize yourself with the object information pipeline described on [this wiki page][object_info_wiki].
+
+Other resources which may be helpful to understand the pipeline are 
+* [object information pipeline in MoveIt!][moveit-pkgs-object-info] in the repository [moveit-pkgs][moveit-pkgs]
+* [object information service in Gazebo][gazebo-pkgs-object-info] in the repository [gazebo-pkgs][gazebo-pkgs]
+
+[This moveit-msgs tutorial][moveit-pkgs-object-tutorial] can help you to make sure the object information
+pipeline is working correctly.
+
+Moveover, it is recommended to first do the [simple grasping tutorial][simple-grasp-tutorial] to familiarize yourself with
+the process incl. use of the [Gazebo grasp plugin][gazebo_grasp_plugin_wiki].
+Essentially, we are going to do the same as in the simple grasping tutorial, only that we are going
+to use MoveIt additionally here.
+
+###Step 1. Launch Jaco arm in Gazebo
+
+As opposed to the [simple grasping tutorial][simple-grasp-tutorial], we will also need to load the
+"Gazebo object information service"
+and the "fake object recognition". This is needed so MoveIt! gets information about the object, and we can see
+it in RViz as well.     
+Use this launch file to load up these services additionally to the Jaco arm:
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch``
+
+Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the additional argument:
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
+
+###Step 2. Start up MoveIt and RVIZ
+
+In a new terminal, load up MoveIt! and RViz:
+
+``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|JacoInRviz]]
+
+###Step 3. Spawn & recognize cube
+
+Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
+It should also appear in RViz as bright green after you execute the second command.
+
+```
+rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
+rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
+```
+
+You may also spawn the cube at another position in the first command, as noted earlier.
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeClose.png|CubeInRviz]]
+
+###Step 4. Position the arm
+
+You can now either (a) use the MoveIt! RViz plugin to position the arm to grasp the
+cube, or (b) you
+can move the arm to the fixed position (like in [the simple grasping tutorial][simple-grasp-tutorial]) and then do fine adjustments
+to the position with MoveIt!. 
+To do (a), use the interactive marker to position the arm and then go on "Plan & Execute".  
+To do (b):
+
+``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
+
+In this case, you may have to reset the MoveIt! RViz plugin to display the "current state" as goal
+state, so the yellow display of the arm adjusts to the current arm position, which we have just changed
+outside MoveIt!.
+Here is how it looks like if you have to change the goal state settings:
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubePreGraspFalseGoalState.png|CubeInRviz]]
+
+
+###Step 5. "Home" the arm
+
+Move the arm to the default pose (or it could be any other pose) so that it lifts the cube:
+
+``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHoldingCubeHome.png|CubeInRviz]]
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeHome.png|CubeInRviz]]
+
+You can try to use the MoveIt! RViz plugin instead to move the arm, but you will notice that the motion planner
+will not work because the arm is found "in collision" with the object. To fix this, we will need to attach the
+cube to the robot in MoveIt!.
+
+**TODO** This is work in progress, link to other tutorial will be provided here.
+
+
+###Step 6. Ungrasp the cube
+
+``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
+
+If you are using the Gazebo grasp plugin, a notice should be printed that the object was detached.
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInRviz]]
+
+
+
+
+
+[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
+[jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs
+[gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
+[gazebo_grasp_plugin]: https://github.com/JenniferBuehler/gazebo-pkgs/tree/master/gazebo_grasp_plugin
+[gazebo_grasp_plugin_wiki]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/The-Gazebo-grasp-fix-plugin 
+[gazebo-pkgs-object-info]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
+[moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
+[moveit-pkgs-object-info]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
+[moveit-pkgs-object-tutorial]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline-tutorial
+[simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
+[object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
