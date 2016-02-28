@@ -78,4 +78,5 @@ Parameters for the fake object recognizer can be set in
 [moveit-pkgs-object-tutorial]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline-tutorial
 [moveit-pkgs-object-wiki]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
 [gazebo_world_plugins]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Gazebo-world-plugins
-
+[gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
+[moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
