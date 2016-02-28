@@ -17,7 +17,8 @@ In the following, particular notion is only given to ROS parameters required to 
 
 **Node 1. Gazebo object information service**
 
-The "Gazebo object information service" provides a service which can be used to request object
+The "Gazebo object information service" (in [gazebo-pkgs][gazebo-pkgs-object-wiki])
+provides a service which can be used to request object
 information out of Gazebo.
 
 Check the following ROS parameters:
@@ -29,7 +30,7 @@ need to use the same in Nodes 2) and 3).
 
 **Node 2. MoveIt! collision object generator**
 
-The "MoveIt! collision object generator" in package [object_moveit][object_moveit]
+The "MoveIt! collision object generator" in package [object_moveit of moveit-pkgs][moveit-pkgs-object-wiki]
 subscribes to messages of type [object_msgs/Object][Object.msg], 
 converts them to the right message type accepted by MoveIt!, and then forwards
 that information to MoveIt! every time such a [object_msgs/Object][Object.msg] message arrives.
@@ -48,8 +49,8 @@ The parameters of this ROS node can be set in:
 
 **Node 3. Fake object recognition**
 
-The "fake object recognition" can be used to simulate
-recognition of some objects in the scene.
+The "fake object recognition" (in [gazebo-pkgs][gazebo-pkgs-object-wiki])
+can be used to simulate recognition of some objects in the scene.
 For each object recognized, it will send out an [object_msgs/Object][Object.msg]
 message which can be received by the MoveIt! collision object
 generator (Node 2 above).

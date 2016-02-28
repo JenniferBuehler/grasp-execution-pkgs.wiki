@@ -2,8 +2,8 @@
 * [Home][Home]
 * [Installation][Installation]
 * Tutorials with Jaco:
-    * [Simple grasping tutorial][grasp-moveit-tutorial]
-    * [Tutorial with MoveIt!][detailed-grasp-moveit-tutorial]
+    * [Simple grasping tutorial][simple-grasp-tutorial]
+    * [Tutorial with MoveIt!][moveit-grasp-tutorial]
 * Documentation
     * [Object information pipeline][object_info_wiki]
 
@@ -15,6 +15,7 @@
 [gazebo-pkgs-object-info]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
 [moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
 [moveit-pkgs-object-info]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
-[detailed-grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt
-[grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
+[detailed-simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt
+[simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
 [object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
+[moveit-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo-with-MoveIt
