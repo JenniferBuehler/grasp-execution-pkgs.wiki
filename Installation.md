@@ -5,9 +5,6 @@ repositories, including their respective dependencies:
 
 * [jaco-arm-pkgs][jaco-arm-pkgs-install]
 * [gazebo-pkgs][gazebo-pkgs-install]
-
-and for the tutorials involving MoveIt!, additionally:
-
 * [moveit-pkgs][moveit-pkgs-install]
 
 Please refer to the linked wiki pages to install all dependencies.

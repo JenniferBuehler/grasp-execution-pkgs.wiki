@@ -109,27 +109,55 @@ random pose, and then click "Plan & Execute".
 
 You may notice that the motion planner will find the arm to be "in collision" with the object. Some versions
 of MoveIt! may not produce a motion plan because of this, and print errors. Other versions may produce the motion
-plan, but while the MoveIt! controller is executing the trajectory, the collision will be a problem and lead to
-the trajectory execution being aborted. To fix this, we will need to attach the
+plan, but while the MoveIt! controller is executing the trajectory, the moving collision object will be a
+problem and lead to the trajectory execution being aborted. To fix this, we will need to attach the
 cube to the robot in MoveIt!, which we will do in the next step.
 
 *Note:* If you want to keep using the "Plan & Execute" feature *before* doing the next step, you will need
 to ungrasp the object first (see last step in this tutorial). Then, you can move the arm again after clicking
 on "Plan" only, in order to re-activate the execution, which now still thinks the arm is in an invalid state.
 
-###Step 8. Attach the cube to robot in MoveIt!
+###Step 8. Attach the cube to robot in MoveIt! and move the arm
 
-**TODO** This is work in progress
+The cube needs to be attached to the robot in MoveIt! so that it is not found "in collision" with the
+robot. Additionally, attaching the cube has the effect that all motion plans will consider the cube as
+moving with the robot hand, and then collision with the cube and the environment will be avoided.
 
+To attach the cube to the robot in MoveIt:
 
-###Step 9. Ungrasp the cube
+``rosrun grasp_execution_jaco_tutorial attach_cube_moveit_test cube1``
+
+Now, the cube will appear as purple in RViz.    
+Now, you can use the RViz plugin to move the arm with "Plan & Execute". But before you do this,
+you will have to change the planning group to "Arm", so that it excludes the fingers from the motion plan.
+Otherwise, it will open the fingers as well, and the object will slip out of the grip.
+Change the planning group in the "Planning request" as indicated in the screenshot:
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeAttachedHome.png|CubeInRviz]]
+
+ 
+###Step 9. Ungrasp and detach the cube
+
+After you have moved the arm, you can ungrasp the cube.
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
 
+This will open the hand, and the object in Gazebo will drop.
 If you are using the Gazebo grasp plugin, a notice should be printed that the object was detached.
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInGazebo]]
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeUngrasped.png|CubeInRviz]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeDropped.png|CubeDropped]]
+
+However, in RViz, the cube will not appear in the scene as green - it is still attached to the robot in MoveIt!:
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeAttachedMoved.png|CubeInRviz]]
+
+To detach the object from the robot:
+
+``rosrun grasp_execution_jaco_tutorial attach_cube_moveit_test cube1 --detach``
+
+Now, the new cube position is also applied to MoveIt!, and the cube is not attached to the robot any more.
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeDropped.png|CubeInRviz]]
 
 
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
