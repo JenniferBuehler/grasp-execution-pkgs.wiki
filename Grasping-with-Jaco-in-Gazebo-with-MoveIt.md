@@ -70,10 +70,10 @@ To do (b):
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test``
 
-In this case, you may have to reset the MoveIt! RViz plugin to display the "current state" as goal
-state, so the yellow model of the arm (representing the goal state) adjusts to the current arm position, which we have just changed
-outside MoveIt!. Go on ``Planning -> Query -> Select Goal State -> <current>`` and click "Update".
-Here is how it looks like if you have to change the goal state settings:
+In this case, optionally you may want to reset the MoveIt! RViz plugin to display the "current state" as goal
+state, so the yellow model of the arm (representing the goal state) adjusts to the current arm position, which we have just changed outside MoveIt!. This will make it more intuitive to change the arm position from its current state with the RViz marker.     
+Go on ``Planning -> Query -> Select Goal State -> <current>`` and click "Update".
+Here is how it looks like if you want to change the goal state settings:
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubePreGraspFalseGoalState.png|CubeInRviz]]
 
@@ -105,8 +105,7 @@ If you want to adjust the publishing rate, you may do it in this config file:
 ###Step 7. Move the arm with MoveIt!
 
 You now can try to use the MoveIt! RViz plugin to move the arm. Drag the interactive marker in RViz to any
-random pose (after having set the goal state to ``<current>`` as described in Step 4), and
-then click "Plan & Execute". 
+random pose, and then click "Plan & Execute". 
 
 You may notice that the motion planner will find the arm to be "in collision" with the object. Some versions
 of MoveIt! may not produce a motion plan because of this, and print errors. Other versions may produce the motion
