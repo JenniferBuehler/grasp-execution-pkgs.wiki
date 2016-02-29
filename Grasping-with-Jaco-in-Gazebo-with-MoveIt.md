@@ -60,7 +60,7 @@ You may also spawn the cube at another position in the first command, as noted e
 The *cube_spawner* tool takes as agruments:
 * The name of the cube which you must use later to refer to it
 * The x,y,z coordinates where to spawn the cube
-* The Gazebo link name (not necessarily equal to the */tf* link name!) relative to which the pose is given.
+* The *Gazebo* link name (not necessarily equal to the */tf* link name!) relative to which the pose is given.
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeClose.png|CubeInRviz]]
 
