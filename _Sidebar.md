@@ -4,6 +4,7 @@
 * Tutorials with Jaco:
     * [Simple grasping tutorial][simple-grasp-tutorial]
     * [Grasping with MoveIt!][moveit-grasp-tutorial]
+    * [Automated grasping][auto-grasp-tutorial]
 * Documentation
     * [Object information pipeline][object_info_wiki]
 
@@ -19,3 +20,4 @@
 [simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
 [object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
 [moveit-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo-with-MoveIt
+[auto-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Automated-grasping-tutorial

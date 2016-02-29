@@ -1,0 +1,63 @@
+In this tutorial, we will use higher-level actions that do all the steps
+which have been demonstrated in the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial].
+
+
+###Preparation
+
+It is recommended to have done the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial] to understand
+the actions involved in the process.
+
+
+###Step 1. Launch Jaco arm in Gazebo
+
+As opposed to the [simple grasping tutorial][simple-grasp-tutorial], we will also need to load the
+"Gazebo object information service"
+and the "fake object recognition". This is needed so MoveIt! gets information about the object, and we can see
+it in RViz as well.     
+Use this launch file to load up these services additionally to the Jaco arm:
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch``
+
+Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the additional argument:
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
+
+###Step 2. Start up MoveIt and RVIZ
+
+In a new terminal, load up MoveIt! and RViz:
+
+``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|JacoInRviz]]
+
+###Step 3. Spawn & recognize cube
+
+Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
+It should also appear in RViz as bright green after you execute the second command.
+
+```
+rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
+rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
+```
+
+You may also spawn the cube at another position in the first command, as noted earlier.
+The *cube_spawner* tool takes as agruments:
+* The name of the cube which you must use later to refer to it
+* The x,y,z coordinates where to spawn the cube
+* The Gazebo link name (not necessarily equal to the */tf* link name!) relative to which the pose is given.
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeClose.png|CubeInRviz]]
+
+
+[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
+[jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs
+[gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
+[gazebo_grasp_plugin]: https://github.com/JenniferBuehler/gazebo-pkgs/tree/master/gazebo_grasp_plugin
+[gazebo_grasp_plugin_wiki]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/The-Gazebo-grasp-fix-plugin 
+[gazebo-pkgs-object-info]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Object-information-and-recognition
+[moveit-pkgs]: https://github.com/JenniferBuehler/moveit-pkgs
+[moveit-pkgs-object-info]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline
+[moveit-pkgs-object-tutorial]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline-tutorial
+[simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
+[object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
+[grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo-with-MoveIt

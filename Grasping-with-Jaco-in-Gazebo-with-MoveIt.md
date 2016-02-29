@@ -4,6 +4,11 @@ the table which you can find in package [jaco_on_table][jaco_on_table] (part of 
 In this tutorial, the cube is spawned at a fixed predefined position. This allows the use of some 
 helper services. However you may also spawn the cube at a random position instead.
 
+This tutorial goes through the whole process of grasping, moving, and dropping an object
+step-by-step. This is to demonstrate all the actions necessary, including MoveIt! actions,
+in the overall grasping pipeline. This should help to understand the process, before
+the [automated grasping tutorial][auto-grasp-tutorial] does all this for you.
+
 ###Preparation
 
 Familiarize yourself with the object information pipeline described on [this wiki page][object_info_wiki].
@@ -171,3 +176,4 @@ Now, the new cube position is also applied to MoveIt!, and the cube is not attac
 [moveit-pkgs-object-tutorial]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Object-information-pipeline-tutorial
 [simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
 [object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
+[auto-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Automated-grasping-tutorial
