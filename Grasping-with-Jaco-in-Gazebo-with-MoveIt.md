@@ -38,6 +38,8 @@ Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
 
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
+
 ###Step 2. Start up MoveIt and RVIZ
 
 In a new terminal, load up MoveIt! and RViz:
