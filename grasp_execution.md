@@ -29,7 +29,9 @@ Then, you can use this test client to generate an action request which simply cl
 
 ``roslaunch grasp_execution_jaco_tutorial test_grasp_control.launch``
 
+And with the following arguments to open the gripper again:
 
+``roslaunch grasp_execution_jaco_tutorial test_grasp_control.launch closing_action:=false target_angles:=0.05``
 
 [GraspControl.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/GraspControl.action
 [grasp_execution]: https://github.com/JenniferBuehler/grasp-execution-pkgs/tree/master/grasp_execution
