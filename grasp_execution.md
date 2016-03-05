@@ -12,7 +12,7 @@ arm. No complex trajectory execution is supported, hence the name "simple".
 
 You can launch the simple grasp control server with the following launch file:
 
-``roslaunch grasp_execution simple_grasp_server.launch robot_namespace:=<your-robots-namespace>``
+``roslaunch grasp_execution simple_grasp_control_server.launch robot_namespace:=<your-robots-namespace>``
 
 where ``<your-robots-namespace>`` is the namespace of your robot used for the ROS
 parameters for [the arm components name manager][arm-components-name-manager-wiki]
