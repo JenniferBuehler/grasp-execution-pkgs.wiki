@@ -95,7 +95,7 @@ cube has been attached should be printed in the terminal where you launched Gaze
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
 
-**Alternatively**, try the full action server command to grasp the cube. While
+*Alternatively*, try the full action server command to grasp the cube. While
 the last command just closes the grippers, this generates a full [Grasp.action][Grasp.action]
 request. This is also described on [this wiki page][grasp_action_wiki].
 
