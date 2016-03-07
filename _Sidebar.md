@@ -9,6 +9,7 @@
     * [grasp_execution][grasp_execution]
 * Documentation
     * [Object information pipeline][object_info_wiki]
+    * [Grasp action][grasp_action_wiki]
 
 [Home]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Home
 [Installation]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Installation
@@ -24,3 +25,4 @@
 [moveit-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo-with-MoveIt
 [auto-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Automated-grasping-tutorial
 [grasp_execution]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/grasp_execution
+[grasp_action_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasp-actions
