@@ -52,6 +52,25 @@ The *cube_spawner* tool takes as agruments:
 
 ### Under construction
 
+
+While this is not finished, you can do all of step 3 including moving the
+arm to the pre-defined position:
+
+``roslaunch grasp_execution_jaco_tutorial spawn_and_reach_test_cube.launch``
+
+Then, grasp the cube:
+
+``roslaunch grasp_execution test_grasp.launch object_name:=cube1 robot_namespace:=jaco``
+
+Then, move "home":
+
+``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
+
+Ungrasp the cube:
+
+``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
+
+
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs
 [gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
