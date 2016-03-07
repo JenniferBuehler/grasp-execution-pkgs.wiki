@@ -48,6 +48,13 @@ cube has been attached should be printed in the terminal where you launched Gaze
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
 
+**Alternatively**, try the full action server command to grasp the cube. While
+the last command just closes the grippers, this generates a full [Grasp.action][Grasp.action]
+request. This is also described on [this wiki page][grasp_action_wiki].
+
+``roslaunch grasp_execution test_grasp.launch object_name:=cube1 robot_namespace:=jaco``
+
+
 ###Step 4. "Home" the arm
 
 Move the arm to the default pose (or it could be any other pose) so that it lifts the cube:
@@ -99,3 +106,5 @@ but using MoveIt! in order to include motion planning.
 [detailed-moveit-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Detailed-tutorial-for-grasping-with-MoveIt
 [moveit-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo-with-MoveIt
 [object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
+[Grasp.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/Grasp.action
+[grasp_action_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasp-actions

@@ -55,7 +55,7 @@ It should also appear in RViz as bright green after the cube has been "recognize
 
 ``roslaunch gazebo_test_tools spawn_and_recognize_cube.launch``
 
-This launch file does the same as these two commands:
+*Or do both steps separately:*
 
 ```
 rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
@@ -94,6 +94,12 @@ Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a notice 
 cube has been attached should be printed in the terminal where you launched Gazebo.
 
 ``rosrun grasp_execution_jaco_tutorial grasp_cube_test``
+
+**Alternatively**, try the full action server command to grasp the cube. While
+the last command just closes the grippers, this generates a full [Grasp.action][Grasp.action]
+request. This is also described on [this wiki page][grasp_action_wiki].
+
+``roslaunch grasp_execution test_grasp.launch object_name:=cube1 robot_namespace:=jaco``
 
 
 ###Step 6 [optional]. "Home" the arm
@@ -183,3 +189,5 @@ Now, the new cube position is also applied to MoveIt!, and the cube is not attac
 [simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
 [object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
 [auto-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Automated-grasping-tutorial
+[Grasp.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/Grasp.action
+[grasp_action_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasp-actions

@@ -35,7 +35,7 @@ It should also appear in RViz as bright green after the cube has been "recognize
 
 ``roslaunch gazebo_test_tools spawn_and_recognize_cube.launch``
 
-This launch file does the same as these two commands:
+*Or do both steps separately:*
 
 ```
 rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
@@ -53,7 +53,7 @@ The *cube_spawner* tool takes as agruments:
 ### Under construction
 
 
-While this is not finished, you can do all of step 3 including moving the
+While this is not finished, you can do **all of step 3** *including* moving the
 arm to the pre-defined position:
 
 ``roslaunch grasp_execution_jaco_tutorial spawn_and_reach_test_cube.launch``
@@ -83,3 +83,5 @@ Ungrasp the cube:
 [simple-grasp-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
 [object_info_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Object-information-pipeline
 [grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo-with-MoveIt
+[Grasp.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/Grasp.action
+[grasp_action_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasp-actions
