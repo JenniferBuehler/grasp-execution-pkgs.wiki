@@ -51,7 +51,11 @@ In a new terminal, load up MoveIt! and RViz:
 ###Step 3. Spawn & recognize cube
 
 Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
-It should also appear in RViz as bright green after you execute the second command.
+It should also appear in RViz as bright green after the cube has been "recognized".
+
+``roslaunch gazebo_test_tools spawn_and_recognize_cube.launch``
+
+This launch file does the same as these two commands:
 
 ```
 rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
