@@ -1,60 +1,41 @@
 In this tutorial, we will use higher-level actions that do all the steps
 which have been demonstrated in the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial].
 
+**This is still under construction!!!**
 
 ###Preparation
 
 It is recommended to have done the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial] to understand
 the actions involved in the process.
 
+###Step 1. Launch Jaco arm in Gazebo along with MoveIt
 
-###Step 1. Launch Jaco arm in Gazebo
+Use this launch file to load up Jaco in Gazebo including the [object information pipeline][object_info_wiki]
+and the MoveIt! components for the Jaco:
 
-Use this launch file to load up Jaco in Gazebo including the [object information pipeline][object_info_wiki]:
-
-``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch``
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch``
 
 Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the additional argument:
 
-``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch load_grasp_fix:=true``
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
 
-###Step 2. Start up MoveIt and RVIZ
+###Step 2. Spawn & recognize cube & Execute grasp
 
-In a new terminal, load up MoveIt! and RViz:
+``roslaunch grasp_execution simple_automated_grasp_execution.launch``
 
-``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
-
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|JacoInRviz]]
-
-###Step 3. Spawn & recognize cube
-
-Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
-It should also appear in RViz as bright green after the cube has been "recognized".
-
-``roslaunch gazebo_test_tools spawn_and_recognize_cube.launch``
-
-*Or do both steps separately:*
-
-```
-rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
-rosrun gazebo_test_tools fake_object_recognizer_cmd cube1 1
-```
-
-You may also spawn the cube at another position in the first command.
-The *cube_spawner* tool takes as agruments:
-* The name of the cube which you must use later to refer to it
-* The x,y,z coordinates where to spawn the cube
-* The *Gazebo* link name (not necessarily equal to the */tf* link name!) relative to which the pose is given.
-
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeClose.png|CubeInRviz]]
 
 ### Under construction
 
 
-While this is not finished, you can do **all of step 3** *including* moving the
-arm to the pre-defined position:
+Alternative simple test:
+
+Launch Jaco arm in Gazebo
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
+
+Spawn & recognize cube AND move the arm to the cube
 
 ``roslaunch grasp_execution_jaco_tutorial spawn_and_reach_test_cube.launch``
 
