@@ -21,10 +21,20 @@ Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
 
+
+Optionally, if you would like to see the internal state in MoveIt!, additionally launch RViz:
+
+``roslaunch jaco_on_table_moveit jaco_on_table_rviz.launch``
+
 ###Step 2. Spawn & recognize cube & Execute grasp
 
-``roslaunch grasp_execution simple_automated_grasp_execution.launch``
+``roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch``
 
+In some instances, the arm may still collide with the cube. This is because MoveIt! only checks collision
+at intermediary joint trajectory points, but a collision may still occur in-between such points.
+This is an issue with MoveIt! (which is certainly intended due tot performance reasons) which has to
+be handled separately. For now, if this happens, just try again, until a path is planned which does
+not collide with the cube.
 
 ### Under construction
 
