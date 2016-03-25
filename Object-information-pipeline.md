@@ -30,14 +30,14 @@ need to use the same in Nodes 2) and 3).
 
 **Node 2. MoveIt! collision object generator**
 
-The "MoveIt! collision object generator" in package [object_moveit of moveit-pkgs][moveit-pkgs-object-wiki]
+The "MoveIt! collision object generator" in package [moveit_object_handling of moveit-pkgs][moveit-pkgs-object-wiki]
 subscribes to messages of type [object_msgs/Object][Object.msg], 
 converts them to the right message type accepted by MoveIt!, and then forwards
 that information to MoveIt! every time such a [object_msgs/Object][Object.msg] message arrives.
 
 The parameters of this ROS node can be set in:
 
-``rosed object_moveit CollisionObjectsGenerator.yaml``
+``rosed moveit_object_handling CollisionObjectsGenerator.yaml``
 
 * Make sure that *moveit_get_planning_scene_topic* and *collision_object_topic* are
     set to the right topic names of MoveIt!, but the defaults should normally work.
@@ -66,7 +66,7 @@ Parameters for the fake object recognizer can be set in
 
 
 [gazebo_state_plugins]: https://github.com/JenniferBuehler/gazebo-pkgs/tree/master/gazebo_state_plugins 
-[object_moveit]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/object_moveit
+[moveit_object_handling]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/moveit_object_handling
 [Object.msg]: https://github.com/JenniferBuehler/general-message-pkgs/blob/master/object_msgs/msg/Object.msg
 [ObjectInfo.srv]: https://github.com/JenniferBuehler/general-message-pkgs/blob/master/object_msgs/srv/ObjectInvo.srv
 [RecognizedObject.msg]: http://docs.ros.org/jade/api/object_recognition_msgs/html/msg/RecognizedObject.html

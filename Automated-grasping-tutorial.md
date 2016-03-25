@@ -32,34 +32,8 @@ Optionally, if you would like to see the internal state in MoveIt!, additionally
 
 In some instances, the arm may still collide with the cube. This is because MoveIt! only checks collision
 at intermediary joint trajectory points, but a collision may still occur in-between such points.
-This is an issue with MoveIt! (which is certainly intended due tot performance reasons) which has to
-be handled separately. For now, if this happens, just try again, until a path is planned which does
-not collide with the cube.
-
-### Under construction
-
-
-Alternative simple test:
-
-Launch Jaco arm in Gazebo
-
-``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
-
-Spawn & recognize cube AND move the arm to the cube
-
-``roslaunch grasp_execution_jaco_tutorial spawn_and_reach_test_cube.launch``
-
-Then, grasp the cube:
-
-``roslaunch grasp_execution test_grasp.launch object_name:=cube1 robot_namespace:=jaco``
-
-Then, move "home":
-
-``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --home --no-fingers``
-
-Ungrasp the cube:
-
-``rosrun grasp_execution_jaco_tutorial grasp_cube_test --ungrasp``
+See also [this issue](https://github.com/JenniferBuehler/grasp-execution-pkgs/issues/2).
+For now, if this happens, just try again, until a path is planned which does not collide with the cube.
 
 
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table

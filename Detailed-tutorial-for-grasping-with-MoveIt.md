@@ -17,7 +17,7 @@ First, you need to set the required ROS parameters for loading the Gazebo object
 information service and fake object recognition. This will be needed as soon as Gazebo is launched.
 At the same time, this launch file loads up the MoveIt! collision object generator:
 
-``roslaunch object_moveit gazebo_object_recognition.launch``
+``roslaunch moveit_object_handling gazebo_object_recognition.launch``
 
 ### Start up Gazebo, MoveIt! and RVIz
 
@@ -97,7 +97,7 @@ grasp pose:
 If this is the case, try to spawn the cube a bit closer to the arm.
 
 [gazebo_state_plugins]: https://github.com/JenniferBuehler/gazebo-pkgs/tree/master/gazebo_state_plugins 
-[object_moveit]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/object_moveit
+[moveit_object_handling]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/moveit_object_handling
 [Object.msg]: https://github.com/JenniferBuehler/general-message-pkgs/blob/master/object_msgs/msg/Object.msg
 [ObjectInfo.srv]: https://github.com/JenniferBuehler/general-message-pkgs/blob/master/object_msgs/srv/ObjectInvo.srv
 [RecognizedObject.msg]: http://docs.ros.org/jade/api/object_recognition_msgs/html/msg/RecognizedObject.html
