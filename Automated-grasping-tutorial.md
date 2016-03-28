@@ -9,6 +9,13 @@ This tutorial is structured in 3 parts:
 
 **This is still under construction!!!**
 
+
+This tutorial is kept very simple and only serves to learn the process. The launch files
+used can be inspected to read more about the available parameters, and see which nodes are launched.
+At a later time, an additional tutorial will be added which deals with the source code to control
+the automated grasp execution. Until then, commented source code can be found in the nodes which are
+launched by the launch files in this tutorial.
+
 ###Preparation
 
 It is recommended to have done the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial] to understand
@@ -52,10 +59,90 @@ For now, if this happens, just try again, until a path is planned which does not
 ###Part 2
 
 In this tutorial, we will use a pre-generated grasp message which was saved to a file. For example,
-this could have been done in a separate grasp planning step.
-
+this could have been done in a separate grasp planning step as follows (see also [this GraspIt! tutorial][graspit_service_tutorial]).
 For this tutorial, there is a pre-generated grasp for the Jaco and the cube, but you may choose
 to use files which you have generated yourself for that cube.
+
+####Step 1 [optional]. Generate a grasp message
+
+First, launch the GraspIt! service:
+
+```
+roslaunch grasp_planning_graspit_ros grasp_planning_service.launch  \
+    results_output_directory:=<graspit-results-output-directory>``
+```
+
+Then, in a new terminal, add the robots and objects and do the planning:
+
+```
+roslaunch grasp_planning_graspit_ros graspit_add_robot_example.launch
+roslaunch grasp_planning_graspit_ros graspit_add_object_example.launch load_table:=true
+roslaunch grasp_planning_graspit_ros graspit_load_models_example.launch load_table:=true
+roslaunch grasp_planning_graspit_ros graspit_eigengrasp_planner_client_example.launch output_dir:=<grasp-msgs-output-directory>
+```
+
+You may look at the first result to see if you want to use this grasp:
+
+``rosrun inventor_viewer inventor_view <graspit-results-output-directory>/jaco_robot_small_cube_1.iv``
+
+####Step 2. Execute automated grasp
+
+Start the Jaco as in Part 1:
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch load_grasp_fix:=true``
+
+Then, execute the grasp:
+
+```
+roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch \
+        run_type:=2 grasp_filename:=<grasp-msgs-output-directory>/Grasp_1.msg
+```
+
+In place of ``<grasp-msgs-output-directory>`` you can either use the directory you used in Step 1, or
+you can use the directory in the examples:
+
+```
+roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch \
+        run_type:=2 grasp_filename:=`rospack find jaco_graspit_sample`/example_grasps/Grasp_1.msg
+```
+
+
+###Part 3
+
+This part is going to do the grasp planning on-line. This is quite slow and not really suitable for
+real-time applications, but it demonstrates that it can be done.
+
+####Step 1
+
+Specify the additional parameter ``load_graspit_planner`` when launching the robot.
+The argument ``planning_results_directory`` specifies the directory where the resulting grasp worlds and inventor files will be saved.
+
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch load_grasp_fix:=true load_graspit_planner:=true planning_results_directory:=<your-results-path>``
+
+####Step 2
+
+The argument ``results_directory`` is optional and can be used to save the resulting grasp messages (not the GraspIt! inventor/world files,
+they are saved in the path specified in the last command). You can then use the results as described in Part 2. Skip this parameter
+to not save the files.
+
+``roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch run_type:=3 results_directory:=<your-results-path>``
+
+
+This process will take a while. You can watch the output in the terminal of Step 1.
+There is a good chance that the execution will fail, because the grasp planner resulted in a end effector pose which the 
+arm cannot achieve.
+
+TODO: insert example pics
+
+You can find the GraspIt!/inventor files in the result directory of Step 1, and inspect them with the inventor viewer to
+see which grasp it was that was intended. In this simple tutorial program, only the first result is tried for execution:
+
+``rosrun inventor_viewer inventor_view <planning_results_directory>/jaco_AutomatedGraspObject_1.iv``
+
+You can also ispect the grasp messages created, which are saved in the directory you specified earlier.
+All results are also saved as human-readable strings:
+
+``vim <your-results-path>/Grasp_1_string.msg``
 
 
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
@@ -72,3 +159,4 @@ to use files which you have generated yourself for that cube.
 [grasp-moveit-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo-with-MoveIt
 [Grasp.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/Grasp.action
 [grasp_action_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasp-actions
+[graspit_service_tutorial]: https://github.com/JenniferBuehler/graspit-pkgs/wiki/GraspIt-API-ROS-Wrapper
