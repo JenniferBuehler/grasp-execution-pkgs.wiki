@@ -15,11 +15,11 @@ or the robot displays strange behaviour when grasping.
 
 ###Step 1. Start up Jaco arm
 
-``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_controlled.launch``
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
 
 Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the additional argument:
 
-``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_controlled.launch load_grasp_fix:=true``
+``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch load_grasp_fix:=true``
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
 

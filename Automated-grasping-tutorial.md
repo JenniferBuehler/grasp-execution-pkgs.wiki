@@ -48,6 +48,10 @@ Optionally, if you would like to see the internal state in MoveIt!, additionally
 
 ####Step 2. Spawn & recognize cube & Execute grasp
 
+Before you start the execution, make sure the launch process of Step 1. is finished. This usually is
+the case if nothing is printed on the terminals for a couple of seconds.
+Then, start the automated execution:
+
 ``roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch run_type:=1``
 
 In some instances, the arm may still collide with the cube. This is because MoveIt! only checks collision
