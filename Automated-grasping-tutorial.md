@@ -20,7 +20,8 @@ the automated grasp execution. Until then, the documented source code of the nod
 should help to get started with developing.
 
 
-**Important note**    
+**Important note**
+ 
 In some instances, the arm may still collide with the object. This in turn may stall the arm movement and
 the execution - then, the process needs to be aborted with [Ctrl+C].    
 *Why?* Collisions can happen because MoveIt! only checks collision
@@ -29,7 +30,8 @@ See also [this issue](https://github.com/JenniferBuehler/grasp-execution-pkgs/is
 For now, if this happens, just abort and re-start the tutorial part you are just doing, and try again 
 until a path is planned which does not collide with the object.
 
-**Known bugs**  
+**Known bugs/issues**      
+* As described above, MoveIt! may still compute motion plans with collisions, as described in [this issue](https://github.com/JenniferBuehler/grasp-execution-pkgs/issues/2)
 * Occasionally, the execution may crash due to [this issue](https://github.com/JenniferBuehler/convenience-pkgs/issues)
 * Please report any other issues [here](https://github.com/JenniferBuehler/grasp-execution-pkgs/issues/new)
 
@@ -130,7 +132,7 @@ For example, here is one Grasp shown by the inventor viewer (left) and executed 
 
 It does not matter that the table dimensions are different, as only the support surface matters.
  
-####Step 2. Execute automated grasp
+####Step 2. Execute the grasp
 
 You may now execute the grasp. For example, use the grasp which was pre-computed for
 this tutorial:
