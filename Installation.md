@@ -3,14 +3,15 @@
 For the grasping tutorials you will need packages in the following
 repositories, including their respective dependencies:
 
+* [convenience-pkgs][convenience-pkgs-install]
 * [jaco-arm-pkgs][jaco-arm-pkgs-install]
 * [gazebo-pkgs][gazebo-pkgs-install]
 * [moveit-pkgs][moveit-pkgs-install]
+* [graspit-pkgs][graspit-pkgs-install]
 
 Please refer to the linked wiki pages to install all dependencies.
 
 ###Step 2. Install this repository
-
 
 Add the git repository to your catkin workspace:
 
@@ -39,3 +40,5 @@ catkin_make
 [moveit-pkgs-install]: https://github.com/JenniferBuehler/moveit-pkgs/wiki/Installation
 [gazebo-pkgs-install]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/Installation
 [jaco-arm-pkgs-install]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Installation
+[convenience-pkgs-install]: https://github.com/JenniferBuehler/convenience-pkgs/wiki
+[graspit-pkgs-install]: https://github.com/JenniferBuehler/graspit-pkgs/wiki/Installation

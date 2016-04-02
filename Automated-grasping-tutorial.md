@@ -29,6 +29,11 @@ See also [this issue](https://github.com/JenniferBuehler/grasp-execution-pkgs/is
 For now, if this happens, just abort and re-start the tutorial part you are just doing, and try again 
 until a path is planned which does not collide with the object.
 
+**Known bugs**  
+* Occasionally, the execution may crash due to [this issue](https://github.com/JenniferBuehler/convenience-pkgs/issues)
+* Please report any other issues [here](https://github.com/JenniferBuehler/grasp-execution-pkgs/issues/new)
+
+
 ###Preparation
 
 It is recommended to have done the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial] to understand
@@ -201,7 +206,7 @@ rosrun inventor_viewer inventor_view \
 ```
 
 You can also ispect the grasp messages created, if you specified the ``results_directory`` earlier.
-All results are also saved as human-readable strings:
+All grasp messages are also saved as human-readable strings:
 
 ``vim <your-results-path>/Grasp_1_string.msg``
 
