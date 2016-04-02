@@ -156,8 +156,10 @@ real-time applications, but it demonstrates that it can be done.
 
 ####Step 1: Launch Jaco in Gazebo
 
-In contrast to the first two parts of the tutorial, you need to specify the additional parameter ``load_graspit_planner`` when launching the robot.
-Also, the argument ``planning_results_directory`` specifies the directory where the resulting grasp worlds and inventor files will be saved:
+In contrast to the first two parts of the tutorial, you need to specify the additional parameter
+``load_graspit_planner`` when launching Jaco in Gazebo.
+Also, the argument ``planning_results_directory`` specifies the directory where the resulting grasp worlds and inventor files will be saved
+(they are not required for the immediate execution, but they are saved anyway so you can inspect them separately).
 
 ```
 roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch \
@@ -176,29 +178,39 @@ roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch 
     results_directory:=<your-results-path>
 ```
 
-The argument ``results_directory`` is optional and can be used to save the resulting grasp messages (this may
-be a separate directory as ``<planning_results_directory>`` in step 1, which is used for resulting GraspIt! inventor/world files).
-This can be useful if you want to use the resulting grasps for Part 2 of the tutorial. Skip this parameter
-to not save the files.
+The argument ``results_directory`` is optional and can be used to save the resulting grasp *message* files (this can be,
+but does need to be, a separate directory as ``<planning_results_directory>`` in step 1,
+which is used for resulting GraspIt! inventor/world files).
+Saving the grasp message files can be useful if you want to use the resulting grasps for Part 2 of the tutorial, which requires
+*message files* instead of inventor/world files. Skip this parameter
+to not save the grasp message files.
 
 The grasp planning process will take a while. You can watch the output in the terminal you used in Step 1.
-There is a good chance that the execution will fail, because the grasp planner computed a required 
-end effector pose which the arm cannot actually reach. In this case, re-start the tutorial part and try again
+The grasp planner should be going through 70.000 iteration steps in the default settings.
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspTop.png|JacoInGazebo]]
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspSide1.png|JacoInGazebo]]
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspBack.png|JacoInGazebo]]
+There is a good chance that the execution will fail, because the grasp planner computed a required 
+end effector pose which the arm cannot actually reach. In this case, re-start the tutorial part and try again.
 
 You can find the GraspIt!/inventor files in the ``planning_results_directory`` you specified in Step 1.
-You can inspect them with the inventor viewer. In this simple tutorial program, *only the first result*
-is tried for the execution:
+You can inspect them with the inventor viewer. In this simple tutorial program, **only the first result
+is tried for the execution**:
 
-``rosrun inventor_viewer inventor_view <planning_results_directory>/jaco_AutomatedGraspObject_1.iv``
+```
+rosrun inventor_viewer inventor_view \
+    <planning_results_directory>/jaco_AutomatedGraspObject_1.iv
+```
 
 You can also ispect the grasp messages created, if you specified the ``results_directory`` earlier.
 All results are also saved as human-readable strings:
 
 ``vim <your-results-path>/Grasp_1_string.msg``
+
+Some example results and their execution:
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspTop.png|JacoInGazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspSide1.png|JacoInGazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspBack.png|JacoInGazebo]]
+
 
 
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
