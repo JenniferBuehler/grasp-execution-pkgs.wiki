@@ -3,71 +3,88 @@ which have been demonstrated in the ["Grasping with Moveit" tutorial][grasp-move
 
 This tutorial is structured in 3 parts:
 
-- **Part 1:** Using a simple pre-generated grasp
+- **Part 1:** Using a simple hand-crafted grasp
 - **Part 2:** Using a pre-computed grasp which is saved as a file
 - **Part 3:** Using GraspIt! to compute the grasp on-line
 
-**This is still under construction!!!**
 
+The tutorial is kept simple and is meant to illustrate the process of grasp planning and
+grasp execution. No source code is included.
+The launch files used in the tutorial are commented, so it is recommended to look at the
+files to learn more about the available parameters and the required nodes.
 
-This tutorial is kept very simple and only serves to learn the process. The launch files
-used can be inspected to read more about the available parameters, and see which nodes are launched.
 At a later time, an additional tutorial will be added which deals with the source code to control
-the automated grasp execution. Until then, commented source code can be found in the nodes which are
-launched by the launch files in this tutorial.
+the automated grasp execution. Until then, the documented source code of the nodes launched in this tutorial
+should help to get started for developing.
+
+
+**Important note**    
+In some instances, the arm may still collide with the object. This may stall the arm movement.
+Such collision can happen because MoveIt! only checks collision
+at intermediary joint trajectory points, but a collision may still occur in-between such points.
+See also [this issue](https://github.com/JenniferBuehler/grasp-execution-pkgs/issues/2).
+For now, if this happens, just abort and re-start the tutorial part you are just doing, and try again 
+until a path is planned which does not collide with the object.
 
 ###Preparation
 
 It is recommended to have done the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial] to understand
 the actions involved in the process.
 
-###Part 1
 
-This part of the tutorial guides you through the process using a simple pre-generated grasp.
-The tutorial parts will refer to this part, as the process is essentially the same in all of the parts.
+###All parts: Launch Jaco arm in Gazebo
 
-The pre-generated grasp will simply grasp the object from top. No real grasp planning is involved, so this will
-probably only work for this particular tutorial.
-
-####Step 1. Launch Jaco arm in Gazebo along with MoveIt
-
-Use this launch file to load up Jaco in Gazebo including the [object information pipeline][object_info_wiki]
+For all the tutorial parts, the first step is to launch the Jaco arm in Gazebo,
+including the [object information pipeline][object_info_wiki]
 and the MoveIt! components for the Jaco:
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch``
 
-Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the additional argument:
+Or, if you would like to load the arm using the [Gazebo grasp plugin][gazebo_grasp_plugin_wiki], use the additional argument:
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch load_grasp_fix:=true``
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
 
-Optionally, if you would like to see the internal state in MoveIt!, additionally launch RViz:
+Optionally, if you would like to see the internal state in MoveIt!, additionally launch RViz in a separate terminal:
 
 ``roslaunch jaco_on_table_moveit jaco_on_table_rviz.launch``
 
-####Step 2. Spawn & recognize cube & Execute grasp
+Before you start the grasp execution in each part of the tutorial, make sure the launch process of Step 1. is finished.
+This usually is the case when the MoveIt! status message is printed.
 
-Before you start the execution, make sure the launch process of Step 1. is finished. This usually is
-the case if nothing is printed on the terminals for a couple of seconds.
-Then, start the automated execution:
+###Part 1: Hand-crafted grasp
+
+This part of the tutorial will use a simple hand-crafted grasp for the Jaco hand, which 
+will simply grasp the object from top.
+
+Start the automated execution using the simple grasp (this will also spawn & regocnize the cube):
 
 ``roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch run_type:=1``
 
-In some instances, the arm may still collide with the cube. This is because MoveIt! only checks collision
-at intermediary joint trajectory points, but a collision may still occur in-between such points.
-See also [this issue](https://github.com/JenniferBuehler/grasp-execution-pkgs/issues/2).
-For now, if this happens, just try again, until a path is planned which does not collide with the cube.
+The ``run_type`` argument is to start Part 1 of the tutorial.
+
+The arm will reach for the object, grasp it, then move to its "home" position, and drop the 
+cube again.
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboGraspFromTop.png|JacoInGazebo]]
 
 
-###Part 2
+###Part 2: Grasp from file
 
-In this tutorial, we will use a pre-generated grasp message which was saved to a file. For example,
-this could have been done in a separate grasp planning step as follows (see also [this GraspIt! tutorial][graspit_service_tutorial]).
-For this tutorial, there is a pre-generated grasp for the Jaco and the cube, but you may choose
+Now, we will use a pre-generated grasp message which was saved to a file.
+For example,
+this could have been done in a separate grasp planning step (see also [this GraspIt! tutorial][graspit_service_tutorial]).
+
+For this tutorial, a pre-generated grasp file is provided for the Jaco and the cube, but you may instead choose
 to use files which you have generated yourself for that cube.
 
 ####Step 1 [optional]. Generate a grasp message
+
+You may want to generate your own grasp message.
+For convenience and quick reference, here is a quick recap of [this GraspIt! tutorial][graspit_service_tutorial].
+Note that you will have to load the table as well in order to get a grasp which does not collide with
+the support surface.
 
 First, launch the GraspIt! service:
 
@@ -76,7 +93,7 @@ roslaunch grasp_planning_graspit_ros grasp_planning_service.launch  \
     results_output_directory:=<graspit-results-output-directory>``
 ```
 
-Then, in a new terminal, add the robots and objects and do the planning:
+Then, in a new terminal, add the robots and objects to the database, and do the grasp planning:
 
 ```
 roslaunch grasp_planning_graspit_ros graspit_add_robot_example.launch
@@ -89,27 +106,30 @@ You may look at the first result to see if you want to use this grasp:
 
 ``rosrun inventor_viewer inventor_view <graspit-results-output-directory>/jaco_robot_small_cube_1.iv``
 
+The viewer will show the table from the same camera perspective as Gazebo is showing the
+table (it does not matter that the table dimensions are different). For example, here is one Grasp
+as shown by the inventor viewer (left) and executed in Gazebo (right):
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspSide1.png|JacoInGazebo]]
+ 
+
 ####Step 2. Execute automated grasp
 
-Start the Jaco as in Part 1:
-
-``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch load_grasp_fix:=true``
-
-Then, execute the grasp:
-
-```
-roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch \
-        run_type:=2 grasp_filename:=<grasp-msgs-output-directory>/Grasp_1.msg
-```
-
-In place of ``<grasp-msgs-output-directory>`` you can either use the directory you used in Step 1, or
-you can use the directory in the examples:
+Execute the grasp which is provided for the tutorial:
 
 ```
 roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch \
         run_type:=2 grasp_filename:=`rospack find jaco_graspit_sample`/example_grasps/Grasp_1.msg
 ```
 
+Or, to use another grasp message, for example one you generated in Step 1: 
+
+```
+roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch \
+        run_type:=2 grasp_filename:=<grasp-msgs-output-directory>/Grasp_<i>.msg
+```
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboGraspSide1.png|JacoInGazebo]]
 
 ###Part 3
 
@@ -132,11 +152,14 @@ to not save the files.
 ``roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch run_type:=3 results_directory:=<your-results-path>``
 
 
+
 This process will take a while. You can watch the output in the terminal of Step 1.
 There is a good chance that the execution will fail, because the grasp planner resulted in a end effector pose which the 
 arm cannot achieve.
 
-TODO: insert example pics
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspTop.png|JacoInGazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspSide1.png|JacoInGazebo]]
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspItGraspBack.png|JacoInGazebo]]
 
 You can find the GraspIt!/inventor files in the result directory of Step 1, and inspect them with the inventor viewer to
 see which grasp it was that was intended. In this simple tutorial program, only the first result is tried for execution:
