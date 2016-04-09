@@ -1,6 +1,7 @@
 *This documentation is in beta and will be improved*
 
-The automated execution requires several ROS action and services.
+The automated execution as demonstrated in the [automated grasp tutorial][auto_grasp_tutorial]
+uses several ROS actions and services, some of them provided in the package [grasp_execution][grasp_execution_wiki].
 To grasp an object, the robot needs to take at least the following
 steps:
 
@@ -18,11 +19,13 @@ steps:
 5. **Grasp** the object *if* the precondiions are fulfilled, meaning the *reach*
     action was successful and the arm is at the required target pose for grasping. 
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspActions.png|GraspActions]]
 
 The diagram depicts the order of the ROS services and actions used by the automated grasp executor to achieve the grasping task (omitting the object recognition step).
 Note that not all data passed around is depicted in the diagram for the sake of clarity.    
-Notes about the individual steps:
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspActions.png|GraspActions]]
+
+*Notes about the individual steps in the diagram:*
 
 * **Grasp planning**: this could be any service to return eligible grasps, either from a database, or by on-line grasp planning.
 * **Reach planning**: the *Pose* object in the dataflow is the end effector target pose.
@@ -34,7 +37,7 @@ Notes about the individual steps:
     While the *Grasp* action handles eligibility checking and possible approach/retreat actions, the *GraspControl* action
     can have various implementations for the actual opening/closing movement (e.g. more advanced implementations operate
     with force feedback, while simple onces just close the grippers).
-    Please also refer to the documentation in [grasp_execution][grasp_execution] which describes the
+    Please also refer to the documentation in [grasp_execution][grasp_execution_wiki] which describes the
     action [Grasp.action][Grasp.action] and [GraspControl.action][GraspControl.action] in more detail.
 
 A helper class for getting started with programming the grasping task as described is provided in [SimpleAutomatedGraspExecution][SimpleAutomatedGraspExecution].
@@ -72,6 +75,7 @@ All implmentations are at a simple level and can be improved. Some specific poin
 [GraspControl.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/GraspControl.action
 [Grasp.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/Grasp.action
 [grasp_execution]: https://github.com/JenniferBuehler/grasp-execution-pkgs/tree/master/grasp_execution
+[grasp_execution_wiki]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/grasp_execution 
 [convenience-pkgs]: https://github.com/JenniferBuehler/convenience-pkgs
 [convenience-pkgs-wiki]: https://github.com/JenniferBuehler/convenience-pkgs/wiki
 [jaco-arm-pkgs]: https://github.com/JenniferBuehler/jaco-arm-pkgs
