@@ -2,27 +2,43 @@
 
 The automated execution requires several ROS action and services.
 To grasp an object, the robot needs to take at least the following
-steps, also visualized in the diagram below:
+steps:
 
-1. **Recognize the object** and locate it at a pose.
-2. **Grasp planning** to obtain details of the grasp such as the end effector pose and the joint state in a [manipulation_msgs/Grasp.msg][Grasp.msg] (identical to the one now kep in moveit_msgs).
+1. **Object recognition** to locate the object to be grasped at a pose in the world.
+2. **Grasp planning** to obtain details of the grasp, such as the required end effector pose and the joint state. Results come in a [manipulation_msgs/Grasp.msg][Grasp.msg] (identical to the one now kep in moveit_msgs).
     The end effector pose is returend *relative to the object*, so that the resulting grasp(s) can be used at any object pose.
-3. **Reach planning** to obtain a motion plan as [trajectory_msgs/JointTrajectory.msg][JointTrajectory.msg] in order to reach the arm to the grasp position. This step
-    also covers collision checking for the end effector at the grasp pose.
-    If there are several eligible grasps (e.g. from a grasp database), some may not be
-    actually viable at the current object pose, due to collisions with the environment (e.g. table).
+3. **Reach planning** to obtain a motion plan to reach the arm to the grasp position. 
+    Results come as [trajectory_msgs/JointTrajectory.msg][JointTrajectory.msg].
+    This step also covers collision checking for the end effector at the grasp pose.
+    If there are several eligible grasps (e.g. from a grasp database), some may not actually be
+    viable at the current object pose, due to collisions with the environment (e.g. the table).
     An implementation of this step can choose any strategy to 
-    determine which grasp is selected for execution.
-4. **Reach** the arm according to the resulting motion plan of reach planning.
+    determine which grasp is selected for execution in the next steps.
+4. **Reach** the arm according to the resulting motion plan of the reach planning step.
 5. **Grasp** the object *if* the precondiions are fulfilled, meaning the *reach*
     action was successful and the arm is at the required target pose for grasping. 
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/GraspActions.png|GraspActions]]
 
 The diagram depicts the order of the ROS services and actions used by the automated grasp executor to achieve the grasping task (omitting the object recognition step).
-Please also refer to the documentation in [grasp_execution][grasp_execution] which describes the action [Grasp.action][Grasp.action] and [GraspControl.action][GraspControl.action] in more detail.
+Note that not all data passed around is depicted in the diagram for the sake of clarity.    
+Notes about the individual steps:
 
-There are currently 3 implementations of the interface [SimpleAutomatedGraspExecution][SimpleAutomatedGraspExecution] which is a helper class to run these steps. They only vary in how
+* **Grasp planning**: this could be any service to return eligible grasps, either from a database, or by on-line grasp planning.
+* **Reach planning**: the *Pose* object in the dataflow is the end effector target pose.
+* **Reaching**: The joint trajectory execution should be controlled by velocity commands.
+    See also [this wiki page][velocity-controlled-execution] for an explanation why.
+* **Grasping**: The *Pose* object is the actual *current* end effector pose, to be used for the eligibility check.
+    Several *JointTrajectory* instances
+    are actually passed: For the actual grasp, and optionally also for the approach and retreat movements.
+    While the *Grasp* action handles eligibility checking and possible approach/retreat actions, the *GraspControl* action
+    can have various implementations for the actual opening/closing movement (e.g. more advanced implementations operate
+    with force feedback, while simple onces just close the grippers).
+    Please also refer to the documentation in [grasp_execution][grasp_execution] which describes the
+    action [Grasp.action][Grasp.action] and [GraspControl.action][GraspControl.action] in more detail.
+
+A helper class for getting started with programming the grasping task as described is provided in [SimpleAutomatedGraspExecution][SimpleAutomatedGraspExecution].
+It can be derived to vary implementation. There are currently 3 implementations of it, which only vary in how
 they do the grasp planning. They are used in the three parts of the [automated grasp tutorial][auto_grasp_tutorial]:
 
 * [SimpleAutomatedGraspFromTop][SimpleAutomatedGraspFromTop] uses a simple hard-coded grasp from top, and will probably only work for the Jaco robot used in the tutorials.
@@ -34,12 +50,15 @@ Parameters for the simple automated grasp execution can be set in a .yaml file i
 the [instantiation for the jaco tutorials][SimpleAutomatedGrasp.yaml]: ``rosed grasp_execution_jaco_tutorial SimpleAutomatedGrasp.yaml``).
 
 While the execution is running, the [object infromation pipeline][object_information_pipeline] has to be running in order to keep track of possible object
-movements and update the MoveIt! environment.
+movements and update the MoveIt! environment. The /tf environment needs to be updated, including the position of the object (class [ObjectTFBroadcaster][ObjectTFBroadcaster] can be used
+to help with this, it is automatically launched in [the tutorials][auto_grasp_tutorial]).
 
 
 
 As the names of the current implementations suggest, there are a number of limitations,
 because this only serves as an example implementation.
+All implmentations are at a simple level and can be improved. Some specific points:
+
 * In the grasp planning step: class [SimpleAutomatedGraspOnlinePlanning][SimpleAutomatedGraspOnlinePlanning] only runs once and takes the first result as the only eligible grasp.
 * In the reach planning step: all [SimpleAutomatedGraspExecution][SimpleAutomatedGraspExecution] implementations only support *one* (the first) eligible grasp. It does *not* iterate
   through all grasps and find any currently eligible grasp.
@@ -47,7 +66,7 @@ because this only serves as an example implementation.
     the grasp eligibility criteria do not hold any more, no new reach plan is made to account for any changes in the environment.
 
 
-
+[ObjectTFBroadcaster]: https://github.com/JenniferBuehler/general-message-pkgs/blob/master/object_msgs_tools/include/object_msgs_tools/ObjectTFBroadcaster.h
 [Grasp.msg]: http://docs.ros.org/jade/api/moveit_msgs/html/msg/Grasp.html
 [JointTrajectory.msg]: http://docs.ros.org/jade/api/trajectory_msgs/html/msg/JointTrajectory.html
 [GraspControl.action]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_msgs/action/GraspControl.action
@@ -75,3 +94,4 @@ because this only serves as an example implementation.
 [SimpleAutomatedGrasp.yaml]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution_jaco_tutorial/config/SimpleAutomatedGrasp.yaml
 [auto_grasp_tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Automated-grasping-tutorial
 [grasp_planning_graspit_ros]: https://github.com/JenniferBuehler/graspit-pkgs/wiki/grasp_planning_graspit_ros
+[velocity-controlled-execution]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Controlling-joints-with-velocity-commands
