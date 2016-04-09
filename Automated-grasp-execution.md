@@ -1,4 +1,4 @@
-*This documentation is in beta and will be improved*
+*This documentation is still under construction*
 
 The automated execution as demonstrated in the [automated grasp tutorial][auto_grasp_tutorial]
 uses several ROS actions and services, some of them provided in the package [grasp_execution][grasp_execution_wiki].
