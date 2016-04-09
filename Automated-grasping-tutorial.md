@@ -102,7 +102,7 @@ First, launch the GraspIt! service:
 
 ```
 roslaunch grasp_planning_graspit_ros grasp_planning_service.launch  \
-    results_output_directory:=<graspit-results-output-directory>``
+    results_output_directory:=<graspit-results-output-directory>
 ```
 
 Then, in a new terminal, add the robots and objects to the database, and do the grasp planning:

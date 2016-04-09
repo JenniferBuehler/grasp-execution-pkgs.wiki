@@ -7,7 +7,7 @@ The package [grasp_execution][grasp_execution] offers the following components:
     before executing it (e.g. checks that the end effector is at the right pose) and supports pre-grasp approach and post-grasp retreat movements.
     The interface is available in class [GraspActionServer][GraspActionServer] while a simple implementation is provided
     in [SimpleGraspActionServer][SimpleGraspActionServer].
-
+* Helper classes to get started with automated grasp execution, described in [the grasp execution overview][execution_srv_act]
 
 ### Test the simple grasp control server with Jaco
 
@@ -90,3 +90,4 @@ Ungrasp the cube:
 [GraspActionServer]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution/include/grasp_execution/GraspActionServer.h
 [SimpleGraspActionServer]: https://github.com/JenniferBuehler/grasp-execution-pkgs/blob/master/grasp_execution/include/grasp_execution/SimpleGraspActionServer.h
 [simple-grasping-tutorial]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
+[execution_srv_act]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Automated-grasp-execution
