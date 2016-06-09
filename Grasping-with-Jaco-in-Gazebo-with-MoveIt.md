@@ -19,7 +19,7 @@ Other resources which may be helpful to understand the pipeline are
 [This moveit-pkgs tutorial][moveit-pkgs-object-tutorial] can help you to make sure the object information
 pipeline is working correctly.
 
-Moveover, it is recommended to first do the [simple grasping tutorial][simple-grasp-tutorial] to familiarize yourself with
+Also, it is recommended to first do the [simple grasping tutorial][simple-grasp-tutorial] to familiarize yourself with
 the process incl. use of the [Gazebo grasp plugin][gazebo_grasp_plugin_wiki].
 Essentially, we are going to do the same as in the simple grasping tutorial, only that we are going
 to use MoveIt additionally here.

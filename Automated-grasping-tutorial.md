@@ -120,8 +120,8 @@ roslaunch grasp_planning_graspit_ros graspit_eigengrasp_planner_client_example.l
 You may look at the first result to see if you want to use this grasp:
 
 ```
-rosrun inventor_viewer inventor_view \
-    <graspit-results-output-directory>/jaco_robot_small_cube_1.iv
+rosrun urdf_viewer urdf_viewer_node \
+    <graspit-results-output-directory>/jaco_robot_small_cube_1.iv --iv
 ```
 
 The viewer will show the table from a camera perspective such that the Jaco arm would be mounted
@@ -203,8 +203,8 @@ You can inspect them with the inventor viewer. In this simple tutorial program, 
 is tried for the execution**:
 
 ```
-rosrun inventor_viewer inventor_view \
-    <planning_results_directory>/jaco_AutomatedGraspObject_1.iv
+rosrun urdf_viewer urdf_viewer_node \
+    <planning_results_directory>/jaco_AutomatedGraspObject_1.iv --iv
 ```
 
 You can also ispect the grasp messages created, if you specified the ``results_directory`` earlier.
