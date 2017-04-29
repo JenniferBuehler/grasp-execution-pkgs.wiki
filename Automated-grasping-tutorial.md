@@ -36,13 +36,13 @@ until a path is planned which does not collide with the object.
 * Please report any other issues [here](https://github.com/JenniferBuehler/grasp-execution-pkgs/issues/new)
 
 
-###Preparation
+### Preparation
 
 It is recommended to have done the ["Grasping with Moveit" tutorial][grasp-moveit-tutorial] to understand
 the actions involved in the process.
 
 
-###All parts first step: Launch Jaco arm in Gazebo
+### All parts first step: Launch Jaco arm in Gazebo
 
 For all the tutorial parts, the first step is to launch the Jaco arm in Gazebo,
 including the [object information pipeline][object_info_wiki]
@@ -65,7 +65,7 @@ Optionally, if you would like to see the internal state in MoveIt!, additionally
 ``roslaunch jaco_on_table_moveit jaco_on_table_rviz.launch``
 
 
-###Part 1: Hand-crafted grasp
+### Part 1: Hand-crafted grasp
 
 This part of the tutorial will use a simple hand-crafted grasp for the Jaco hand, which 
 will simply grasp the object from top.
@@ -82,7 +82,7 @@ cube again.
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboGraspFromTop.png|JacoInGazebo]]
 
 
-###Part 2: Grasp from file
+### Part 2: Grasp from file
 
 Now, we will use a pre-generated grasp message saved in a file.
 For example, a grasp file could have been generated in a separate grasp planning
@@ -91,7 +91,7 @@ step (see also [this GraspIt! tutorial][graspit_service_tutorial]).
 For this tutorial, a pre-generated grasp file is provided for the Jaco and the cube, but you may instead choose
 to use other grasp files.
 
-####Step 1 [optional]. Generate a grasp
+#### Step 1 [optional]. Generate a grasp
 
 You may want to generate your own grasp.
 For convenience and quick reference, here is a quick recap of [this GraspIt! tutorial][graspit_service_tutorial].
@@ -132,7 +132,7 @@ For example, here is one Grasp shown by the inventor viewer (left) and executed 
 
 It does not matter that the table dimensions are different, as only the support surface matters.
  
-####Step 2. Execute the grasp
+#### Step 2. Execute the grasp
 
 You may now execute the grasp. For example, use the grasp which was pre-computed for
 this tutorial:
@@ -155,13 +155,13 @@ roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch 
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboGraspSide1.png|JacoInGazebo]]
 
-###Part 3: On-line grasp planning
+### Part 3: On-line grasp planning
 
 The last part of this tutorial is going to do the grasp planning on-line, so right before the actual execution.
 This is quite slow and not really suitable for
 real-time applications, but it demonstrates that it can be done.
 
-####Step 1: Launch Jaco in Gazebo
+#### Step 1: Launch Jaco in Gazebo
 
 In contrast to the first two parts of the tutorial, you need to specify the additional parameter
 ``load_graspit_planner`` when launching Jaco in Gazebo.
@@ -175,7 +175,7 @@ roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_complete.launch \
     planning_results_directory:=<your-results-path>
 ```
 
-####Step 2: Grasp planning and execution
+#### Step 2: Grasp planning and execution
 
 Now, you can spawn & recognize the cube, do the grasp planning, and finally the exeuction.
 
