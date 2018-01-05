@@ -9,7 +9,7 @@ step-by-step. This is to demonstrate all the actions necessary, including MoveIt
 in the overall grasping pipeline. This should help to understand the process, before
 the [automated grasping tutorial][auto-grasp-tutorial] does all this for you.
 
-###Preparation
+### Preparation
 
 Familiarize yourself with the object information pipeline described on [this wiki page][object_info_wiki].
 Other resources which may be helpful to understand the pipeline are 
@@ -24,7 +24,7 @@ the process incl. use of the [Gazebo grasp plugin][gazebo_grasp_plugin_wiki].
 Essentially, we are going to do the same as in the simple grasping tutorial, only that we are going
 to use MoveIt additionally here.
 
-###Step 1. Launch Jaco arm in Gazebo
+### Step 1. Launch Jaco arm in Gazebo
 
 As opposed to the [simple grasping tutorial][simple-grasp-tutorial], we will also need to load the
 "Gazebo object information service"
@@ -40,7 +40,7 @@ Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
 
-###Step 2. Start up MoveIt and RVIZ
+### Step 2. Start up MoveIt and RVIZ
 
 In a new terminal, load up MoveIt! and RViz:
 
@@ -48,7 +48,7 @@ In a new terminal, load up MoveIt! and RViz:
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRViz.png|JacoInRviz]]
 
-###Step 3. Spawn & recognize cube
+### Step 3. Spawn & recognize cube
 
 Now, spawn the cube and "recognize" the object, so that it is forwarded to MoveIt!.
 It should also appear in RViz as bright green after the cube has been "recognized".
@@ -70,7 +70,7 @@ The *cube_spawner* tool takes as agruments:
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubeClose.png|CubeInRviz]]
 
-###Step 4. Position the arm
+### Step 4. Position the arm
 
 You can now either (a) use the MoveIt! RViz plugin to position the arm to grasp the
 cube, or (b) you
@@ -88,7 +88,7 @@ Here is how it looks like if you want to change the goal state settings:
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizCubePreGraspFalseGoalState.png|CubeInRviz]]
 
-###Step 5. Grasp the cube
+### Step 5. Grasp the cube
 
 Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a notice that the
 cube has been attached should be printed in the terminal where you launched Gazebo.
@@ -102,7 +102,7 @@ request. This is also described on [this wiki page][grasp_action_wiki].
 ``roslaunch grasp_execution test_grasp.launch object_name:=cube1 robot_namespace:=jaco``
 
 
-###Step 6 [optional]. "Home" the arm
+### Step 6 [optional]. "Home" the arm
 
 Move the arm to the default "home" pose (or it could be any other pose) so that it lifts the cube. It could
 be any pose, but lets do the "home" pose first, and then use MoveIt! in the second step:
@@ -119,7 +119,7 @@ If you want to adjust the publishing rate, you may do it in this config file:
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeHome.png|CubeInRviz]]
 
 
-###Step 7. Move the arm with MoveIt!
+### Step 7. Move the arm with MoveIt!
 
 You now can try to use the MoveIt! RViz plugin to move the arm. Drag the interactive marker in RViz to any
 random pose, and then click "Plan & Execute". 
@@ -134,7 +134,7 @@ cube to the robot in MoveIt!, which we will do in the next step.
 to ungrasp the object first (see last step in this tutorial). Then, you can move the arm again after clicking
 on "Plan" only, in order to re-activate the execution, which now still thinks the arm is in an invalid state.
 
-###Step 8. Attach the cube to robot in MoveIt! and move the arm
+### Step 8. Attach the cube to robot in MoveIt! and move the arm
 
 The cube needs to be attached to the robot in MoveIt! so that it is not found "in collision" with the
 robot. Additionally, attaching the cube has the effect that all motion plans will consider the cube as
@@ -153,7 +153,7 @@ Change the planning group in the "Planning request" as indicated in the screensh
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/MoveItJacoRVizHoldingCubeAttachedHome.png|CubeInRviz]]
 
  
-###Step 9. Ungrasp and detach the cube
+### Step 9. Ungrasp and detach the cube
 
 After you have moved the arm, you can ungrasp the cube.
 
