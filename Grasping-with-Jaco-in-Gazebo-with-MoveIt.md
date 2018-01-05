@@ -24,6 +24,13 @@ the process incl. use of the [Gazebo grasp plugin][gazebo_grasp_plugin_wiki].
 Essentially, we are going to do the same as in the simple grasping tutorial, only that we are going
 to use MoveIt additionally here.
 
+You will also need the moveit simple controller manager:
+
+```
+sudo apt-get install \
+  ros-<distro>-moveit-simple-controller-manager
+```
+
 ### Step 1. Launch Jaco arm in Gazebo
 
 As opposed to the [simple grasping tutorial][simple-grasp-tutorial], we will also need to load the
