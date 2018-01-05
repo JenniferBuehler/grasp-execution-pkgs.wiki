@@ -13,7 +13,7 @@ Then, you may try the tutorial again without the grasp fix, and see whether the 
 or the robot displays strange behaviour when grasping.
 
 
-###Step 1. Start up Jaco arm
+### Step 1. Start up Jaco arm
 
 ``roslaunch grasp_execution_jaco_tutorial jaco_on_table_gazebo_objects_controlled.launch``
 
@@ -24,7 +24,7 @@ Or, if you would like to load the arm **using the Gazebo grasp plugin**, use the
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
 
 
-###Step 2. Spawn the cube and move the arm
+### Step 2. Spawn the cube and move the arm
 
 The arm will move to the pre-defined state in two steps: First, it will move in pre-grasp state,
 then it will move to to the grasp state, but without doing the grasp yet. The two steps are
@@ -41,7 +41,7 @@ rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubePreGrasp.png|CubeInRviz]]
 
-###Step 3. Grasp the cube
+### Step 3. Grasp the cube
 
 Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a notice that the
 cube has been attached should be printed in the terminal where you launched Gazebo.
@@ -55,7 +55,7 @@ request. This is also described on [this wiki page][grasp_action_wiki].
 ``roslaunch grasp_execution test_grasp.launch object_name:=cube1 robot_namespace:=jaco``
 
 
-###Step 4. "Home" the arm
+### Step 4. "Home" the arm
 
 Move the arm to the default pose (or it could be any other pose) so that it lifts the cube:
 
@@ -66,7 +66,7 @@ joints as they are now.
 
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHoldingCubeHome.png|CubeInRviz]]
 
-###Step 5. [optional] Move the arm again
+### Step 5. [optional] Move the arm again
 
 You can optionally re-place the object where the arm originally picked it up from.
 So the arm will need to move back into the initial grasp pose, except this time with the fingers still
@@ -79,7 +79,7 @@ To move the arm back to the initial grasp pose:
 
 ``rosrun grasp_execution_jaco_tutorial set_arm_to_cube_test --no-fingers``
 
-###Step 6. Ungrasp the cube
+### Step 6. Ungrasp the cube
 
 Now, you may ungrasp the cube again and observe how it falls down.
 
@@ -90,7 +90,7 @@ If you are using the Gazebo grasp plugin, a notice should be printed that the ob
 [[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboCubeUngrasped.png|CubeInRviz]]
 
 
-###Step 7 [optional]. Try it with MoveIt
+### Step 7 [optional]. Try it with MoveIt
 
 You may now do the [grasp tutorial with MoveIt!][moveit-grasp-tutorial] which essentially does the same,
 but using MoveIt! in order to include motion planning.
