@@ -1,4 +1,4 @@
-###Step 1. Install dependencies
+### Step 1. Install dependencies
 
 For the grasping tutorials you will need packages in the following
 repositories, including their respective dependencies:
@@ -11,7 +11,7 @@ repositories, including their respective dependencies:
 
 Please refer to the linked wiki pages to install all dependencies.
 
-###Step 2. Install this repository
+### Step 2. Install this repository
 
 Add the git repository to your catkin workspace:
 
