@@ -70,7 +70,7 @@ The grasp action is not optimal yet, if the grasp action never finishes or it fi
 
 ``rosed grasp_execution GraspControlActionServer.yaml``
 
-and some of the parameters are overwritten specifically for the tutorial with jaco:
+and the parameters are set specifically for the tutorial with jaco here:
 
 ``rosed grasp_execution_jaco_tutorial GraspControlActionServer.yaml``
 
@@ -144,7 +144,7 @@ It does not matter that the table dimensions are different, as only the support 
 #### Step 2. Execute the grasp
 
 You may now execute the grasp. For example, use the grasp which was pre-computed for
-this tutorial:
+this tutorial (but attention, it is a bad grasp example and it will only work with the gazebo grasp fix):
 
 ```
 roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch \
