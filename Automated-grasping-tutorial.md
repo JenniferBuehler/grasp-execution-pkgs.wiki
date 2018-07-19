@@ -170,6 +170,12 @@ The last part of this tutorial is going to do the grasp planning on-line, so rig
 This is quite slow and not really suitable for
 real-time applications, but it demonstrates that it can be done.
 
+**Fingerpoint**
+
+Don't expect the execution of the planned grasp to work in many cases in the example for the jaco used here. The grasps planned by GraspIt for the cube are not that great, it takes quite a few tries to get a good result that is usable, but in this automated execution, only one iteration is performed.
+To fix this, at some point the GraspIt model of the Jaco robot should be improved. However the limit will always be how good a grasp GraspIt is able to compute.
+
+
 #### Step 1: Launch Jaco in Gazebo
 
 In contrast to the first two parts of the tutorial, you need to specify the additional parameter
