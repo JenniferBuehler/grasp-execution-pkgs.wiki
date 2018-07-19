@@ -65,6 +65,7 @@ Optionally, if you would like to see the internal state in MoveIt!, additionally
 ``roslaunch jaco_on_table_moveit jaco_on_table_rviz.launch``
 
 **Fingerpoint**
+
 The grasp action is not optimal yet, if the grasp action never finishes or it finishes too early and the MoveIt motion planner gives you errors about invalid states, you may need to tweak the grasp action parameters. You can read about the parameters here:
 
 ``rosed grasp_execution GraspControlActionServer.yaml``
