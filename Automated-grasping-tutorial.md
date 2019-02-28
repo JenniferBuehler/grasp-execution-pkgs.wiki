@@ -107,6 +107,8 @@ For convenience and quick reference, here is a quick recap of [this GraspIt! tut
 Note that you will have to load the table as well in order to get a grasp which does not collide with
 the support surface. This can be done with the argument ``load_table:=true`` as shown in the commands below.
 
+You can do this separately *before* you launch Gazebo.
+
 First, launch the GraspIt! service:
 
 ```
