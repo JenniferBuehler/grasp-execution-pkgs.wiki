@@ -145,7 +145,9 @@ It does not matter that the table dimensions are different, as only the support 
  
 #### Step 2. Execute the grasp
 
-You may now execute the grasp. For example, use the grasp which was pre-computed for
+You may now execute the grasp.
+
+For example, use the grasp which was pre-computed for
 this tutorial (but attention, it is a bad grasp example and it will only work with the gazebo grasp fix):
 
 ```
@@ -153,6 +155,8 @@ roslaunch grasp_execution_jaco_tutorial simple_automated_grasp_execution.launch 
         run_type:=2 \
         grasp_filename:=`rospack find jaco_graspit_sample`/example_grasps/Grasp_1.msg
 ```
+
+*Side note:* If you have problems with this grasp file, you may need to re-generate it using ``rosrun grasp_planning_graspit_ros write_jaco_sample_grasp_node `rospack find jaco_graspit_sample`/example_grasps/``
 
 Again, the ``run_type`` argument specifies the tutorial part.
 
