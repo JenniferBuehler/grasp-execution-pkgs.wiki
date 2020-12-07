@@ -13,6 +13,8 @@ repositories, including their respective dependencies:
 Please refer to the linked wiki pages to install all dependencies.
 Note: GraspIt doesn't yet support Qt5, and therefore you won't be able to use it with Ubuntu 20.04 (see comment in [graspit-pkgs][graspit-pkgs-install]).
 
+There are plans to detach the packages in this repo from GraspIt, but this has not yet been done.
+
 ### Step 2. Install this repository
 
 Add the git repository to your catkin workspace:
