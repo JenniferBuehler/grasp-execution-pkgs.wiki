@@ -3,13 +3,15 @@
 For the grasping tutorials you will need packages in the following
 repositories, including their respective dependencies:
 
+* [graspit-pkgs][graspit-pkgs-install]
 * [convenience-pkgs][convenience-pkgs-install]
 * [jaco-arm-pkgs][jaco-arm-pkgs-install]
 * [gazebo-pkgs][gazebo-pkgs-install]
 * [moveit-pkgs][moveit-pkgs-install]
-* [graspit-pkgs][graspit-pkgs-install]
+
 
 Please refer to the linked wiki pages to install all dependencies.
+Note: GraspIt doesn't yet support Qt5, and therefore you won't be able to use it with Ubuntu 20.04 (see comment in [graspit-pkgs][graspit-pkgs-install]).
 
 ### Step 2. Install this repository
 
